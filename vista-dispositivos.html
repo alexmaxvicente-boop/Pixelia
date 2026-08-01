@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixelia — escritorio y celular</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#17171A; --mute:#8E8B84; --line:#E4E1DA; --a:#7F77DD; --b:#1D9E75; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; padding:0; background:#EDEAE3; }
+  body {
+    font-family:'Manrope',system-ui,sans-serif; color:var(--ink);
+    background-image:radial-gradient(#DFDBD1 1.6px, rgba(0,0,0,0) 1.7px);
+    background-size:30px 30px;
+    padding:26px clamp(14px,3vw,38px) 44px;
+  }
+
+  header { display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 18px; margin-bottom:24px; }
+  h1 { margin:0; font-size:clamp(20px,3vw,26px); font-weight:800; letter-spacing:-.03em; }
+  header p { margin:0; font:400 13px/1.5 'Manrope',sans-serif; color:var(--mute); }
+
+  .rack { display:flex; flex-wrap:wrap; align-items:flex-start; gap:clamp(18px,3vw,38px); }
+  .col { display:flex; flex-direction:column; gap:12px; }
+  .col-desktop { flex:1 1 640px; min-width:340px; }
+  .col-phone { flex:0 0 auto; width:330px; }
+
+  .cap { display:flex; align-items:center; gap:9px; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.16em; color:var(--mute); }
+  .cap i { width:8px; height:8px; border-radius:1px; background:var(--a); }
+  .col-phone .cap i { background:var(--b); }
+
+  .browser { border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#fff; box-shadow:0 22px 60px rgba(23,23,26,.14); }
+  .chrome { display:flex; align-items:center; gap:7px; padding:10px 13px; background:#F4F2ED; border-bottom:1px solid var(--line); }
+  .dot { width:9px; height:9px; border-radius:50%; background:#D9D5CC; }
+  .url { margin-left:8px; flex:1; padding:4px 11px; border-radius:999px; background:#fff; border:1px solid var(--line);
+         font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.06em; color:var(--mute);
+         white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+  .viewport { position:relative; width:100%; overflow:hidden; }
+  .viewport iframe { position:absolute; top:0; left:0; border:0; transform-origin:0 0; }
+
+  .phone { position:relative; padding:11px; border-radius:40px; background:var(--ink); box-shadow:0 22px 60px rgba(23,23,26,.24); }
+  .screen { position:relative; width:100%; overflow:hidden; border-radius:30px; background:#0A0A0E; }
+  .screen iframe { position:absolute; top:0; left:0; border:0; transform-origin:0 0; }
+
+  .actions { display:flex; gap:9px; margin-top:4px; }
+  button { appearance:none; cursor:pointer; background:transparent; border:1px solid #D9D5CC; border-radius:999px;
+           padding:7px 14px; font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:.14em; color:var(--ink); }
+  button:hover { border-color:var(--a); }
+  button:focus-visible { outline:2px solid var(--a); outline-offset:3px; }
+
+  footer { margin-top:30px; font:400 13.5px/1.65 'Manrope',sans-serif; color:var(--mute); max-width:74ch; }
+  footer b { color:var(--ink); font-weight:600; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Pixelia en escritorio y en celular</h1>
+  <p>Las dos son el mismo archivo, en vivo — puedes hacer scroll dentro de cada una.</p>
+</header>
+
+<div class="rack">
+  <div class="col col-desktop">
+    <div class="cap"><i></i>ESCRITORIO — 1440 × 900</div>
+    <div class="browser">
+      <div class="chrome">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="url">pixelia.mx</span>
+      </div>
+      <div class="viewport" id="vp-desk">
+        <iframe id="fr-desk" src="index.html" width="1440" height="900" title="Pixelia en escritorio"></iframe>
+      </div>
+    </div>
+    <div class="actions"><button data-reload="fr-desk">VER LA ENTRADA OTRA VEZ</button></div>
+  </div>
+
+  <div class="col col-phone">
+    <div class="cap"><i></i>CELULAR — 390 × 844</div>
+    <div class="phone">
+      <div class="screen" id="vp-phone">
+        <iframe id="fr-phone" src="index.html" width="390" height="844" title="Pixelia en celular"></iframe>
+      </div>
+    </div>
+    <div class="actions"><button data-reload="fr-phone">VER LA ENTRADA OTRA VEZ</button></div>
+  </div>
+</div>
+
+<footer>
+  El diseño es <b>mobile-first</b>: en celular el menú de secciones se esconde (quedan el logo y el ES/EN),
+  el titular baja a más líneas, portafolio y paquetes se apilan uno debajo del otro, y el orbe del hero
+  se recentra y baja de 24 a 16 filamentos para no cargar el teléfono. El botón flotante de WhatsApp
+  se queda fijo abajo a la derecha en las dos.
+</footer>
+
+<script>
+  function fit(vpId, frId, w, h) {
+    var vp = document.getElementById(vpId), fr = document.getElementById(frId);
+    var k = Math.min(1, vp.clientWidth / w);
+    fr.style.transform = 'scale(' + k + ')';
+    vp.style.height = Math.round(h * k) + 'px';
+  }
+  function fitAll() {
+    fit('vp-desk', 'fr-desk', 1440, 900);
+    fit('vp-phone', 'fr-phone', 390, 844);
+  }
+  fitAll();
+  window.addEventListener('resize', fitAll);
+  document.querySelectorAll('[data-reload]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = document.getElementById(b.getAttribute('data-reload'));
+      f.src = f.getAttribute('src');
+    });
+  });
+</script>
+</body>
+</html>

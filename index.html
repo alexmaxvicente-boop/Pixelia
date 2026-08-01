@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pixelia — Diseño de páginas web en Acapulco</title>
+<meta name="description" content="Pixelia diseña y desarrolla páginas web para negocios de Acapulco. Sitios rápidos, hechos a mano, pensados para que te escriban por WhatsApp." />
+
+<!-- SEO local -->
+<link rel="canonical" href="https://pixelia.mx/" />
+<meta name="robots" content="index,follow" />
+<meta name="geo.region" content="MX-GRO" />
+<meta name="geo.placename" content="Acapulco de Juárez, Guerrero" />
+<meta name="theme-color" content="#0A0A0E" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="es_MX" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:url" content="https://pixelia.mx/" />
+<meta property="og:site_name" content="Pixelia" />
+<meta property="og:title" content="Pixelia — Diseño de páginas web en Acapulco" />
+<meta property="og:description" content="Diseño páginas web a mano para negocios de Acapulco. Rápidas, claras, y hechas para que la gente te escriba." />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='4' y='56' width='17' height='17' rx='2' fill='%237F77DD'/%3E%3Crect x='29' y='30' width='26' height='26' rx='3' fill='%231D9E75'/%3E%3Crect x='70' y='62' width='13' height='13' rx='2' fill='%237F77DD'/%3E%3Crect x='38' y='2' width='15' height='15' rx='2' fill='%231D9E75'/%3E%3Crect x='11' y='22' width='10' height='10' rx='2' fill='%237F77DD'/%3E%3C/svg%3E" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/pixelia-intro.css" />
+<style>
+  html, body { margin:0; padding:0; background:#F4F2ED; -webkit-font-smoothing:antialiased; }
+  body { overflow-x:hidden; }
+  a { color:#7F77DD; text-decoration:none; }
+  a:hover { color:#1D9E75; }
+  @keyframes pxWipe { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0 0 0 0); } }
+  @keyframes pxFloat { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-14px); } }
+  @keyframes pxReveal { from { opacity:0; transform:translateY(22px); } to { opacity:1; transform:none; } }
+  @keyframes pxTextOut { to { opacity:0; filter:blur(4px); } }
+  @keyframes pxTextIn { from { opacity:0; filter:blur(4px); } to { opacity:1; filter:none; } }
+  @keyframes pxWave { from { transform:translateX(-42vw); } to { transform:translateX(142vw); } }
+  @keyframes pxFadeIn { from { opacity:0; } to { opacity:1; } }
+  @keyframes pxFloatIn { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+  @keyframes pxHint { 0%,100% { transform:translateY(0); opacity:.5; } 50% { transform:translateY(7px); opacity:1; } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration:1ms !important; animation-delay:0ms !important; transition-duration:1ms !important; }
+  }
+
+  /* el overlay de entrada aloja el módulo de intro */
+  #px-intro > .pxi { position:absolute; inset:0; }
+
+  /* hover del caso navegable (era style-hover en el archivo de diseño) */
+  .px-live { transition:border-color 240ms ease, transform 420ms cubic-bezier(.2,.8,.2,1); }
+  .px-live:hover { border-color:#7F77DD !important; transform:translateY(-3px); }
+
+  /* respaldo cuando aún no está la captura del proyecto */
+  .px-shot { position:relative; }
+  .px-shot > img { position:absolute; inset:0; }
+  .px-ph { position:absolute; inset:0; display:flex; flex-direction:column; align-items:flex-start; gap:7px; padding:20px;
+           background-image:radial-gradient(rgba(246,244,239,.10) 1.6px, rgba(0,0,0,0) 1.7px); background-size:22px 22px; background-color:#17171A; }
+  .px-ph b { font:500 11px 'IBM Plex Mono', monospace; letter-spacing:.16em; color:#F4F2ED; }
+  .px-ph s { text-decoration:none; font:400 11px 'IBM Plex Mono', monospace; letter-spacing:.14em; color:#8E8B84; }
+  .px-ph em { width:11px; height:11px; border-radius:2px; background:#7F77DD; margin-bottom:9px; }
+
+  a:focus-visible, button:focus-visible { outline:2px solid #7F77DD; outline-offset:3px; border-radius:6px; }
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Pixelia",
+  "description": "Diseño y desarrollo de páginas web para negocios de Acapulco, Guerrero.",
+  "url": "https://pixelia.mx/",
+  "email": "hola@pixelia.mx",
+  "telephone": "+52-744-725-4322",
+  "priceRange": "$$",
+  "areaServed": { "@type": "City", "name": "Acapulco de Juárez" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Acapulco de Juárez", "addressRegion": "Guerrero", "addressCountry": "MX" },
+  "knowsLanguage": ["es-MX", "en-US"],
+  "founder": { "@type": "Person", "name": "Alexis Vicente" }
+}
+</script>
+</head>
+<body>
+
+<div id="px-root" style="position:relative; background:radial-gradient(980px 660px at 84% 4%, rgba(127,119,221,.20), rgba(127,119,221,0) 62%), radial-gradient(820px 620px at 2% 40%, rgba(29,158,117,.14), rgba(29,158,117,0) 60%), radial-gradient(900px 640px at 98% 74%, rgba(127,119,221,.13), rgba(127,119,221,0) 62%), radial-gradient(760px 520px at 20% 96%, rgba(29,158,117,.10), rgba(29,158,117,0) 60%), radial-gradient(#E1DDD2 1.7px, rgba(0,0,0,0) 1.8px) 0 0/34px 34px, #F1EEE7; color:#17171A; font-family:'Manrope',system-ui,sans-serif; overflow-x:hidden;">
+
+  <div id="px-sweep" style="position:fixed; inset:0; z-index:80; overflow:hidden; pointer-events:none; visibility:hidden;">
+    <div id="px-wave-a" style="position:absolute; top:0; bottom:0; left:0; width:30vw; opacity:.5; background:repeating-conic-gradient(#7F77DD 0% 25%, rgba(0,0,0,0) 0% 50%) 0 0/14px 14px; -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0),#000 34%,#000 66%,rgba(0,0,0,0)); mask-image:linear-gradient(90deg,rgba(0,0,0,0),#000 34%,#000 66%,rgba(0,0,0,0)); transform:translateX(-42vw);"></div>
+    <div id="px-wave-b" style="position:absolute; top:0; bottom:0; left:0; width:16vw; opacity:.42; background:repeating-conic-gradient(#1D9E75 0% 25%, rgba(0,0,0,0) 0% 50%) 0 0/22px 22px; -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0),#000 40%,#000 60%,rgba(0,0,0,0)); mask-image:linear-gradient(90deg,rgba(0,0,0,0),#000 40%,#000 60%,rgba(0,0,0,0)); transform:translateX(-42vw);"></div>
+  </div>
+
+  <!-- entrada: la animación de Pixelia Intro, perfil "site" -->
+  <div id="px-intro" style="position:fixed; inset:0; z-index:90;"></div>
+
+  <header id="px-header" style="position:fixed; top:0; left:0; right:0; z-index:60; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px clamp(18px,5vw,56px); background:rgba(10,10,14,0); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid rgba(246,244,239,.10); transition:background 320ms ease, border-color 320ms ease;">
+    <a id="px-navlogo" href="#top" style="display:flex; align-items:center; gap:9px; color:#17171A; opacity:0;">
+      <div style="position:relative; width:22px; height:22px;">
+        <div style="position:absolute; left:4%; top:56%; width:17%; height:17%; border-radius:1px; background:#7F77DD;"></div>
+        <div style="position:absolute; left:29%; top:30%; width:26%; height:26%; border-radius:1px; background:#1D9E75;"></div>
+        <div style="position:absolute; left:70%; top:62%; width:13%; height:13%; border-radius:1px; background:#7F77DD;"></div>
+        <div style="position:absolute; left:38%; top:2%; width:15%; height:15%; border-radius:1px; background:#1D9E75;"></div>
+      </div>
+      <span style="font-size:21px; font-weight:700; letter-spacing:-.03em;">P<span style="position:relative; display:inline-block;">ı<span style="position:absolute; left:50%; top:.03em; transform:translateX(-50%); width:.185em; height:.185em; border-radius:1px; background:#1D9E75;"></span></span>xelia</span>
+    </a>
+    <div style="display:flex; align-items:center; gap:clamp(14px,3vw,28px);">
+      <nav id="px-nav" style="display:none; gap:26px; font-size:14px; font-weight:500;">
+        <a href="#trabajo" style="color:#17171A;"><span data-lang="es">Trabajo</span><span data-lang="en" style="display:none;">Work</span></a>
+        <a href="#paquetes" style="color:#17171A;"><span data-lang="es">Paquetes</span><span data-lang="en" style="display:none;">Packages</span></a>
+        <a href="#proceso" style="color:#17171A;"><span data-lang="es">Proceso</span><span data-lang="en" style="display:none;">Process</span></a>
+      </nav>
+      <button id="px-langbtn" aria-label="Español / English" style="position:relative; display:flex; align-items:center; appearance:none; background:transparent; border:1px solid #D9D5CC; border-radius:999px; padding:4px; cursor:pointer; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em;">
+        <span id="px-langpill" style="position:absolute; left:4px; top:4px; width:36px; height:24px; border-radius:999px; background:#17171A; transition:transform 480ms cubic-bezier(.65,0,.35,1);"></span>
+        <span data-langlabel="es" style="position:relative; width:36px; line-height:24px; text-align:center; color:#F4F2ED; transition:color 320ms ease;">ES</span>
+        <span data-langlabel="en" style="position:relative; width:36px; line-height:24px; text-align:center; color:#8E8B84; transition:color 320ms ease;">EN</span>
+      </button>
+    </div>
+  </header>
+
+  <section id="top" style="position:relative; min-height:100svh; display:flex; flex-direction:column; justify-content:center; padding:110px clamp(20px,6vw,72px) 72px; box-sizing:border-box; overflow:hidden; background:radial-gradient(120% 90% at 78% 44%, #14131C 0%, #0A0A0E 58%, #08080B 100%);">
+    <canvas id="px-orb" aria-hidden="true" style="position:absolute; inset:0; width:100%; height:100%; display:block; pointer-events:none;"></canvas>
+    <div style="position:relative; z-index:1; width:100%; max-width:1240px; margin:0 auto;">
+    <div id="px-field" aria-hidden="true" style="position:absolute; inset:0; pointer-events:none; transition:transform 700ms cubic-bezier(.2,.8,.2,1);">
+      <div style="position:absolute; left:78%; top:18%; width:14px; height:14px; border-radius:2px; background:#7F77DD; opacity:.9; animation:pxFloat 7s ease-in-out infinite;"></div>
+      <div style="position:absolute; left:88%; top:38%; width:8px; height:8px; border-radius:2px; background:#1D9E75; animation:pxFloat 9s ease-in-out infinite 1.2s;"></div>
+      <div style="position:absolute; left:69%; top:64%; width:22px; height:22px; border-radius:3px; background:#1D9E75; opacity:.18; animation:pxFloat 11s ease-in-out infinite .6s;"></div>
+      <div style="position:absolute; left:92%; top:74%; width:11px; height:11px; border-radius:2px; background:#7F77DD; opacity:.35; animation:pxFloat 8s ease-in-out infinite 2s;"></div>
+      <div style="position:absolute; left:6%; top:80%; width:9px; height:9px; border-radius:2px; background:#7F77DD; opacity:.5; animation:pxFloat 10s ease-in-out infinite 1.6s;"></div>
+    </div>
+
+    <p data-reveal="" style="margin:0 0 clamp(20px,4vw,30px); font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.2em; color:#A9A49B; opacity:0;"><span data-lang="es">ACAPULCO, GUERRERO · DISEÑO WEB</span><span data-lang="en" style="display:none;">ACAPULCO, MEXICO · WEB DESIGN</span></p>
+
+    <h1 data-reveal="" style="margin:0; font-size:clamp(42px,9.5vw,104px); line-height:.98; letter-spacing:-.04em; font-weight:800; max-width:14ch; text-wrap:balance; color:#F6F4EF; opacity:0;"><span data-lang="es">Tu negocio ya es bueno. Ahora que se vea.</span><span data-lang="en" style="display:none;">Your business is already good. Now let it show.</span></h1>
+
+    <p data-reveal="" style="margin:clamp(24px,4vw,34px) 0 0; max-width:46ch; font-size:clamp(17px,2.2vw,21px); line-height:1.55; color:#C6C1B8; text-wrap:pretty; opacity:0;"><span data-lang="es">Diseño páginas web a mano para negocios de Acapulco. Rápidas, claras, y hechas para que la gente te escriba — no para ganar un premio.</span><span data-lang="en" style="display:none;">I hand-build websites for Acapulco businesses. Fast, clear, and made so people actually message you — not to win an award.</span></p>
+
+    <div data-reveal="" style="display:flex; flex-wrap:wrap; gap:14px; margin-top:clamp(30px,5vw,44px); opacity:0;">
+      <a href="https://wa.me/527447254322?text=Hola%20Alexis%2C%20vi%20tu%20sitio%20y%20quiero%20una%20p%C3%A1gina%20para%20mi%20negocio." target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:11px; padding:16px 26px; border-radius:999px; background:#F4F2ED; color:#0A0A0E; font-size:15px; font-weight:600; box-shadow:0 0 34px rgba(127,119,221,.35);">
+        <span style="width:8px; height:8px; border-radius:1px; background:#1D9E75;"></span>
+        <span data-lang="es">Escríbeme por WhatsApp</span><span data-lang="en" style="display:none;">Message me on WhatsApp</span>
+      </a>
+      <a href="#trabajo" style="display:inline-flex; align-items:center; padding:16px 26px; border-radius:999px; border:1px solid rgba(246,244,239,.28); color:#F6F4EF; font-size:15px; font-weight:600;"><span data-lang="es">Ver trabajo</span><span data-lang="en" style="display:none;">See the work</span></a>
+    </div>
+
+    <div style="display:flex; align-items:center; gap:10px; margin-top:clamp(44px,8vw,86px); font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.2em; color:#A9A49B;">
+      <span aria-hidden="true" style="display:inline-block; width:7px; height:7px; border-radius:1px; background:#7F77DD; animation:pxHint 2.2s ease-in-out infinite;"></span>
+      <span data-lang="es">BAJA</span><span data-lang="en" style="display:none;">SCROLL</span>
+    </div>
+    </div>
+  </section>
+
+  <section id="trabajo" style="padding:clamp(72px,12vw,140px) clamp(20px,6vw,72px); max-width:1240px; margin:0 auto; box-sizing:border-box; border-top:1px solid #E4E1DA;">
+    <div data-reveal="" style="display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:16px; margin-bottom:clamp(34px,6vw,58px); opacity:0;">
+      <h2 style="margin:0; font-size:clamp(32px,6vw,60px); letter-spacing:-.035em; font-weight:800;"><span data-lang="es">Trabajo</span><span data-lang="en" style="display:none;">Work</span></h2>
+      <p style="margin:0; max-width:34ch; font-size:15px; line-height:1.55; color:#8E8B84;"><span data-lang="es">Negocios reales, sitios en línea. Cada caso dice qué problema resolvimos.</span><span data-lang="en" style="display:none;">Real businesses, live sites. Each case says which problem we solved.</span></p>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:clamp(18px,3vw,30px);">
+      <article data-reveal="" style="opacity:0;">
+        <div class="px-shot" style="position:relative; aspect-ratio:4/3; border-radius:14px; overflow:hidden; border:1px solid #E4E1DA; background:#17171A;">
+          <div class="px-ph"><em></em><b>DULCE AMOR</b><s data-lang="es">CAPTURA PENDIENTE</s><s data-lang="en" style="display:none;">SCREENSHOT PENDING</s></div>
+          <img src="assets/dulce-amor.png" alt="Sitio de Dulce Amor — coffee &amp; waffles" loading="lazy" decoding="async" onerror="this.style.display='none'" style="width:100%; height:100%; object-fit:cover; object-position:top center; display:block;" />
+        </div>
+        <div style="display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-top:18px;">
+          <h3 style="margin:0; font-size:20px; font-weight:700; letter-spacing:-.02em;">Dulce Amor</h3>
+          <span style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; color:#7F77DD;"><span data-lang="es">SITIO + MENÚ</span><span data-lang="en" style="display:none;">SITE + MENU</span></span>
+        </div>
+        <p style="margin:8px 0 0; font-size:15px; line-height:1.55; color:#4A4844;"><span data-lang="es">Una cafetería con identidad fuerte que en internet no existía. Ahora el menú, la galería y el WhatsApp viven en una sola página, en español e inglés.</span><span data-lang="en" style="display:none;">A café with a strong identity that simply wasn't online. Now the menu, the gallery and WhatsApp all live on one page, in Spanish and English.</span></p>
+      </article>
+
+      <article data-reveal="" style="opacity:0;">
+        <a class="px-live px-shot" href="https://tartas-la-madresota.vercel.app/" target="_blank" rel="noopener" style="position:relative; display:block; aspect-ratio:4/3; border-radius:14px; overflow:hidden; border:1px solid #E4E1DA; background:#FBEFCF;">
+          <div class="px-ph"><em></em><b>TARTAS LA MADRESOTA</b><s data-lang="es">CAPTURA PENDIENTE</s><s data-lang="en" style="display:none;">SCREENSHOT PENDING</s></div>
+          <img src="assets/tartas-la-madresota.png" alt="Sitio de Tartas La Madresota" loading="lazy" decoding="async" onerror="this.style.display='none'" style="width:100%; height:100%; object-fit:cover; object-position:top center; display:block;" />
+          <span style="position:absolute; left:14px; bottom:14px; z-index:2; display:inline-flex; align-items:center; gap:8px; padding:9px 14px; border-radius:999px; background:#17171A; color:#F4F2ED; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.16em;"><span style="width:6px; height:6px; border-radius:1px; background:#1D9E75;"></span><span data-lang="es">VER SITIO EN VIVO ↗</span><span data-lang="en" style="display:none;">OPEN LIVE SITE ↗</span></span>
+        </a>
+        <div style="display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-top:18px;">
+          <h3 style="margin:0; font-size:20px; font-weight:700; letter-spacing:-.02em;">Tartas La Madresota</h3>
+          <span style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; color:#7F77DD;"><span data-lang="es">CATÁLOGO Y PEDIDOS</span><span data-lang="en" style="display:none;">CATALOG &amp; ORDERS</span></span>
+        </div>
+        <p style="margin:8px 0 0; font-size:15px; line-height:1.55; color:#4A4844;"><span data-lang="es">Vendían por mensaje y las fotos se perdían en el chat. Ahora el catálogo completo se ve de un vistazo y el pedido llega listo por WhatsApp.</span><span data-lang="en" style="display:none;">They sold over chat and the photos got buried in it. Now the whole catalog is visible at a glance and orders arrive ready on WhatsApp.</span></p>
+      </article>
+
+      <article data-reveal="" style="display:flex; flex-direction:column; justify-content:center; gap:12px; min-height:200px; padding:clamp(22px,3vw,30px); border:1px dashed #D9D5CC; border-radius:14px; opacity:0;">
+        <span style="width:9px; height:9px; border-radius:2px; background:#7F77DD;"></span>
+        <h3 style="margin:0; font-size:19px; font-weight:700; letter-spacing:-.02em;"><span data-lang="es">El siguiente puede ser el tuyo</span><span data-lang="en" style="display:none;">The next one could be yours</span></h3>
+        <p style="margin:0; font-size:15px; line-height:1.55; color:#8E8B84;"><span data-lang="es">Cuéntame de tu negocio y lo agrego aquí.</span><span data-lang="en" style="display:none;">Tell me about your business and it lands here.</span></p>
+      </article>
+    </div>
+
+    <div data-reveal="" style="display:flex; flex-wrap:wrap; align-items:center; gap:16px; margin-top:clamp(38px,6vw,60px); padding-top:clamp(28px,4vw,38px); border-top:1px solid #E4E1DA; opacity:0;">
+      <p style="margin:0; font-size:17px; font-weight:600;"><span data-lang="es">¿Quieres ver cómo se vería el tuyo?</span><span data-lang="en" style="display:none;">Want to see how yours would look?</span></p>
+      <a href="https://wa.me/527447254322?text=Hola%20Alexis%2C%20vi%20tu%20portafolio%20y%20quiero%20algo%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener" style="font-size:15px; font-weight:600; border-bottom:2px solid #7F77DD; color:#17171A; padding-bottom:2px;"><span data-lang="es">Mándame un mensaje →</span><span data-lang="en" style="display:none;">Send me a message →</span></a>
+    </div>
+  </section>
+
+  <section id="paquetes" style="padding:clamp(72px,12vw,140px) clamp(20px,6vw,72px); max-width:1240px; margin:0 auto; box-sizing:border-box; border-top:1px solid #E4E1DA;">
+    <div data-reveal="" style="display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:16px; margin-bottom:clamp(34px,6vw,58px); opacity:0;">
+      <h2 style="margin:0; font-size:clamp(32px,6vw,60px); letter-spacing:-.035em; font-weight:800;"><span data-lang="es">Paquetes</span><span data-lang="en" style="display:none;">Packages</span></h2>
+      <p style="margin:0; max-width:36ch; font-size:15px; line-height:1.55; color:#8E8B84;"><span data-lang="es">Precios claros y lo que no incluye, dicho desde aquí. Sin sorpresas después.</span><span data-lang="en" style="display:none;">Clear prices, and what's not included stated up front. No surprises later.</span></p>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:clamp(16px,2.4vw,24px);">
+      <div data-reveal="" style="display:flex; flex-direction:column; gap:20px; padding:clamp(24px,3.4vw,34px); border:1px solid #E4E1DA; border-radius:18px; background:#FFFFFF; opacity:0;">
+        <div>
+          <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.18em; color:#7F77DD;">01</div>
+          <h3 style="margin:10px 0 6px; font-size:26px; font-weight:700; letter-spacing:-.03em;"><span data-lang="es">Esencial</span><span data-lang="en" style="display:none;">Essential</span></h3>
+          <p style="margin:0; font-size:14px; line-height:1.5; color:#8E8B84;"><span data-lang="es">Para un negocio que aún no existe en internet.</span><span data-lang="en" style="display:none;">For a business that isn't online yet.</span></p>
+        </div>
+        <div>
+          <div style="display:inline-flex; align-items:center; gap:8px; margin-bottom:11px; padding:5px 11px; border-radius:999px; background:rgba(29,158,117,.12); font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.16em; color:#0E6B4E;"><span style="width:6px; height:6px; border-radius:1px; background:#1D9E75;"></span><span data-lang="es">PROMOCIÓN DE APERTURA</span><span data-lang="en" style="display:none;">OPENING OFFER</span></div>
+          <div style="display:flex; align-items:baseline; flex-wrap:wrap; gap:11px;">
+            <span style="font-size:30px; font-weight:800; letter-spacing:-.03em;">$2,000 <span style="font-size:13px; font-weight:500; color:#8E8B84;">MXN</span></span>
+            <span style="font-size:17px; font-weight:600; color:#8E8B84; text-decoration:line-through; text-decoration-thickness:1.5px;">$4,900</span>
+          </div>
+        </div>
+        <ul style="margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:9px; font-size:15px; line-height:1.45; color:#4A4844;">
+          <li style="display:flex; gap:10px;"><span style="flex:none; width:7px; height:7px; margin-top:7px; border-radius:1px; background:#1D9E75;"></span><span data-lang="es">Una página con todo lo importante</span><span data-lang="en" style="display:none;">One page with everything that matters</span></li>
+          <li style="display:flex; gap:10px;"><span style="flex:none; width:7px; height:7px; margin-top:7px; border-radius:1px; background:#1D9E75;"></span><span data-lang="es">Botón de WhatsApp y ubicación</span><span data-lang="en" style="display:none;">WhatsApp button and location</span></li>
+          <li style="display:flex; gap:10px;"><span style="flex:none; width:7px; height:7px; margin-top:7px; border-radius:1px; background:#1D9E75;"></span><span data-lang="es">Se ve bien en celular</span><span data-lang="en" style="display:none;">Looks right on a phone</span></li>
+        </ul>
+        <div style="padding:14px 0 0; border-top:1px dashed #E0DCD3; font-size:13px; line-height:1.5; color:#8E8B84;"><strong style="font-weight:600; color:#4A4844;"><span data-lang="es">No incluye:</span><span data-lang="en" style="display:none;">Not included:</span></strong> <span data-lang="es">dominio, hosting, fotos ni redacción de textos.</span><span data-lang="en" style="display:none;">domain, hosting, photography or copywriting.</span></div>
+        <a href="https://wa.me/527447254322?text=Hola%20Alexis%2C%20me%20interesa%20el%20paquete%20Esencial%20con%20la%20promoci%C3%B3n%20de%20apertura." target="_blank" rel="noopener" style="margin-top:auto; display:flex; align-items:center; justify-content:center; gap:9px; padding:14px; border-radius:999px; border:1px solid #17171A; color:#17171A; font-size:14px; font-weight:600;"><span data-lang="es">Preguntar por este</span><span data-lang="en" style="display:none;">Ask about this one</span></a>
+      </div>
+
+      <div data-reveal="" style="display:flex; flex-direction:column; gap:20px; padding:clamp(24px,3.4vw,34px); border:1px solid #17171A; border-radius:18px; background:#17171A; color:#F4F2ED; opacity:0;">
+        <div>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.18em; color:#9A93F0;">02</div>
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.16em; padding:5px 10px; border-radius:999px; background:rgba(244,242,237,.1); color:#F4F2ED;"><span data-lang="es">EL MÁS PEDIDO</span><span data-lang="en" style="display:none;">MOST CHOSEN</span></div>
+          </div>
+          <h3 style="margin:10px 0 6px; font-size:26px; font-weight:700; letter-spacing:-.03em;"><span data-lang="es">Completo</span><span data-lang="en" style="display:none;">Complete</span></h3>
+          <p style="margin:0; font-size:14px; line-height:1.5; color:#A8A49C;"><span data-lang="es">Para quien ya vende y quiere verse en serio.</span><span data-lang="en" style="display:none;">For a business that sells and wants to look the part.</span></p>
+        </div>
+        <div>
+          <div style="display:inline-flex; align-items:center; gap:8px; margin-bottom:11px; padding:5px 11px; border-radius:999px; background:rgba(29,158,117,.18); font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.16em; color:#6FD3AC;"><span style="width:6px; height:6px; border-radius:1px; background:#1D9E75;"></span><span data-lang="es">PROMOCIÓN DE APERTURA</span><span data-lang="en" style="display:none;">OPENING OFFER</span></div>
+          <div style="display:flex; align-items:baseline; flex-wrap:wrap; gap:11px;">
+            <span style="font-size:30px; font-weight:800; letter-spacing:-.03em;">$2,000 <span style="font-size:13px; font-weight:500; color:#A8A49C;">MXN</span></span>
+            <span style="font-size:17px; font-weight:600; color:#A8A49C; text-decoration:line-through; text-decoration-thickness:1.5px;">$9,800</span>
+          </div>
+        </div>
+        <ul style="margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:9px; font-size:15px; line-height:1.45; color:#E6E3DC;">
+          <li style="display:flex; gap:10px;"><span style="flex:none; width:7px; height:7px; margin-top:7px; border-radius:1px; background:#1D9E75;"></span><span data-lang="es">Hasta 6 secciones o páginas</span><span data-lang="en" style="display:none;">Up to 6 sections or pages</span></li>
+          <li style="display:flex; gap:10px;"><span style="flex:none; width:7px; height:7px; margin-top:7px; border-radius:1px; background:#1D9E75;"></span><span data-lang="es">Galería, menú o catálogo</span><span data-lang="en" style="display:none;">Gallery, menu or catalog</span></li>
+          <li style="display:flex; gap:10px;"><span style="flex:none; width:7px; height:7px; margin-top:7px; border-radius:1px; background:#1D9E75;"></span><span data-lang="es">Aparecer en Google en tu zona</span><span data-lang="en" style="display:none;">Show up on Google in your area</span></li>
+          <li style="display:flex; gap:10px;"><span style="flex:none; width:7px; height:7px; margin-top:7px; border-radius:1px; background:#1D9E75;"></span><span data-lang="es">Un mes de cambios sin costo</span><span data-lang="en" style="display:none;">One month of free changes</span></li>
+        </ul>
+        <div style="padding:14px 0 0; border-top:1px dashed rgba(244,242,237,.22); font-size:13px; line-height:1.5; color:#A8A49C;"><strong style="font-weight:600; color:#E6E3DC;"><span data-lang="es">No incluye:</span><span data-lang="en" style="display:none;">Not included:</span></strong> <span data-lang="es">dominio ni hosting (~$1,200 MXN al año, se contratan a tu nombre).</span><span data-lang="en" style="display:none;">domain or hosting (~$1,200 MXN/year, registered in your name).</span></div>
+        <a href="https://wa.me/527447254322?text=Hola%20Alexis%2C%20me%20interesa%20el%20paquete%20Completo%20con%20la%20promoci%C3%B3n%20de%20apertura." target="_blank" rel="noopener" style="margin-top:auto; display:flex; align-items:center; justify-content:center; gap:9px; padding:14px; border-radius:999px; background:#F4F2ED; color:#17171A; font-size:14px; font-weight:600;"><span style="width:8px; height:8px; border-radius:1px; background:#1D9E75;"></span><span data-lang="es">Preguntar por este</span><span data-lang="en" style="display:none;">Ask about this one</span></a>
+      </div>
+
+      <div data-reveal="" style="display:flex; flex-direction:column; gap:20px; padding:clamp(24px,3.4vw,34px); border:1px solid #E4E1DA; border-radius:18px; background:#FFFFFF; opacity:0;">
+        <div>
+          <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.18em; color:#7F77DD;">03</div>
+          <h3 style="margin:10px 0 6px; font-size:26px; font-weight:700; letter-spacing:-.03em;"><span data-lang="es">A la medida</span><span data-lang="en" style="display:none;">Custom</span></h3>
+          <p style="margin:0; font-size:14px; line-height:1.5; color:#8E8B84;"><span data-lang="es">Cuando lo que necesitas no cabe en un paquete.</span><span data-lang="en" style="display:none;">When what you need doesn't fit a package.</span></p>
+        </div>
+        <div style="font-size:30px; font-weight:800; letter-spacing:-.03em;"><span data-lang="es">Cotización</span><span data-lang="en" style="display:none;">On request</span></div>
+        <ul style="margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:9px; font-size:15px; line-height:1.45; color:#4A4844;">
+          <li style="display:flex; gap:10px;"><span style="flex:none; width:7px; height:7px; margin-top:7px; border-radius:1px; background:#1D9E75;"></span><span data-lang="es">Tienda en línea o reservas</span><span data-lang="en" style="display:none;">Online store or bookings</span></li>
+          <li style="display:flex; gap:10px;"><span style="flex:none; width:7px; height:7px; margin-top:7px; border-radius:1px; background:#1D9E75;"></span><span data-lang="es">Español e inglés</span><span data-lang="en" style="display:none;">Spanish and English</span></li>
+          <li style="display:flex; gap:10px;"><span style="flex:none; width:7px; height:7px; margin-top:7px; border-radius:1px; background:#1D9E75;"></span><span data-lang="es">Animación e identidad a tu marca</span><span data-lang="en" style="display:none;">Animation and identity for your brand</span></li>
+        </ul>
+        <div style="padding:14px 0 0; border-top:1px dashed #E0DCD3; font-size:13px; line-height:1.5; color:#8E8B84;"><strong style="font-weight:600; color:#4A4844;"><span data-lang="es">No incluye:</span><span data-lang="en" style="display:none;">Not included:</span></strong> <span data-lang="es">dominio, hosting ni pasarelas de pago de terceros.</span><span data-lang="en" style="display:none;">domain, hosting or third-party payment gateways.</span></div>
+        <a href="https://wa.me/527447254322?text=Hola%20Alexis%2C%20quiero%20cotizar%20algo%20a%20la%20medida." target="_blank" rel="noopener" style="margin-top:auto; display:flex; align-items:center; justify-content:center; gap:9px; padding:14px; border-radius:999px; border:1px solid #17171A; color:#17171A; font-size:14px; font-weight:600;"><span data-lang="es">Contar mi caso</span><span data-lang="en" style="display:none;">Tell me your case</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="proceso" style="padding:clamp(72px,12vw,140px) clamp(20px,6vw,72px); max-width:1240px; margin:0 auto; box-sizing:border-box; border-top:1px solid #E4E1DA;">
+    <div data-reveal="" style="margin-bottom:clamp(34px,6vw,58px); opacity:0;">
+      <h2 style="margin:0 0 12px; font-size:clamp(32px,6vw,60px); letter-spacing:-.035em; font-weight:800;"><span data-lang="es">Cómo trabajamos</span><span data-lang="en" style="display:none;">How it works</span></h2>
+      <p style="margin:0; max-width:44ch; font-size:15px; line-height:1.55; color:#8E8B84;"><span data-lang="es">Nunca has contratado esto y está bien. Son cuatro pasos y tú decides en cada uno.</span><span data-lang="en" style="display:none;">You've never hired this before, and that's fine. Four steps, and you decide at each one.</span></p>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:clamp(20px,3vw,34px);">
+      <div data-reveal="" style="opacity:0;">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;"><span style="width:10px; height:10px; border-radius:2px; background:#7F77DD;"></span><span style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.18em; color:#8E8B84;"><span data-lang="es">DÍA 1 · 20 MIN</span><span data-lang="en" style="display:none;">DAY 1 · 20 MIN</span></span></div>
+        <h3 style="margin:0 0 8px; font-size:19px; font-weight:700; letter-spacing:-.02em;"><span data-lang="es">Hablamos</span><span data-lang="en" style="display:none;">We talk</span></h3>
+        <p style="margin:0; font-size:15px; line-height:1.55; color:#4A4844;"><span data-lang="es">Me escribes por WhatsApp y me cuentas del negocio. Sin compromiso ni palabras raras.</span><span data-lang="en" style="display:none;">You message me on WhatsApp and tell me about the business. No commitment, no jargon.</span></p>
+      </div>
+      <div data-reveal="" style="opacity:0;">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;"><span style="width:10px; height:10px; border-radius:2px; background:#7F77DD;"></span><span style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.18em; color:#8E8B84;"><span data-lang="es">2 A 3 DÍAS</span><span data-lang="en" style="display:none;">2 TO 3 DAYS</span></span></div>
+        <h3 style="margin:0 0 8px; font-size:19px; font-weight:700; letter-spacing:-.02em;"><span data-lang="es">Te muestro una propuesta</span><span data-lang="en" style="display:none;">I show you a proposal</span></h3>
+        <p style="margin:0; font-size:15px; line-height:1.55; color:#4A4844;"><span data-lang="es">Ves tu página antes de pagar el total. Si no te late, la cambio.</span><span data-lang="en" style="display:none;">You see your page before paying in full. If you don't love it, I change it.</span></p>
+      </div>
+      <div data-reveal="" style="opacity:0;">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;"><span style="width:10px; height:10px; border-radius:2px; background:#7F77DD;"></span><span style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.18em; color:#8E8B84;"><span data-lang="es">1 A 2 SEMANAS</span><span data-lang="en" style="display:none;">1 TO 2 WEEKS</span></span></div>
+        <h3 style="margin:0 0 8px; font-size:19px; font-weight:700; letter-spacing:-.02em;"><span data-lang="es">La construyo</span><span data-lang="en" style="display:none;">I build it</span></h3>
+        <p style="margin:0; font-size:15px; line-height:1.55; color:#4A4844;"><span data-lang="es">Te mando avances. Tú apruebas textos y fotos; yo me encargo de lo técnico.</span><span data-lang="en" style="display:none;">I send you progress. You approve copy and photos; I handle the technical side.</span></p>
+      </div>
+      <div data-reveal="" style="opacity:0;">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;"><span style="width:10px; height:10px; border-radius:2px; background:#1D9E75;"></span><span style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.18em; color:#8E8B84;"><span data-lang="es">MISMO DÍA</span><span data-lang="en" style="display:none;">SAME DAY</span></span></div>
+        <h3 style="margin:0 0 8px; font-size:19px; font-weight:700; letter-spacing:-.02em;"><span data-lang="es">Se publica</span><span data-lang="en" style="display:none;">It goes live</span></h3>
+        <p style="margin:0; font-size:15px; line-height:1.55; color:#4A4844;"><span data-lang="es">Queda en tu dominio, a tu nombre. Te explico cómo actualizarla tú mismo.</span><span data-lang="en" style="display:none;">It lives on your domain, in your name. I show you how to update it yourself.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" style="padding:clamp(72px,12vw,150px) clamp(20px,6vw,72px) clamp(90px,12vw,140px); max-width:1240px; margin:0 auto; box-sizing:border-box; border-top:1px solid #E4E1DA;">
+    <div data-reveal="" style="opacity:0;">
+      <p style="margin:0 0 clamp(18px,3vw,26px); font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.2em; color:#8E8B84;"><span data-lang="es">ACAPULCO, GUERRERO</span><span data-lang="en" style="display:none;">ACAPULCO, MEXICO</span></p>
+      <h2 style="margin:0; font-size:clamp(34px,8vw,84px); line-height:1.02; letter-spacing:-.04em; font-weight:800; max-width:16ch; text-wrap:balance;"><span data-lang="es">Cuéntame de tu negocio y te digo qué haría.</span><span data-lang="en" style="display:none;">Tell me about your business and I'll tell you what I'd do.</span></h2>
+      <p style="margin:clamp(20px,3vw,28px) 0 0; max-width:44ch; font-size:17px; line-height:1.55; color:#4A4844;"><span data-lang="es">Respondo el mismo día. Si prefieres vernos, en Acapulco te invito un café.</span><span data-lang="en" style="display:none;">I reply the same day. If you'd rather meet, coffee's on me here in Acapulco.</span></p>
+      <div style="display:flex; flex-wrap:wrap; gap:14px; margin-top:clamp(28px,4vw,40px);">
+        <a href="https://wa.me/527447254322?text=Hola%20Alexis%2C%20quiero%20platicar%20sobre%20una%20p%C3%A1gina%20para%20mi%20negocio." target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:11px; padding:17px 28px; border-radius:999px; background:#17171A; color:#F4F2ED; font-size:16px; font-weight:600;"><span style="width:8px; height:8px; border-radius:1px; background:#1D9E75;"></span><span data-lang="es">Escribir por WhatsApp</span><span data-lang="en" style="display:none;">Write on WhatsApp</span></a>
+        <a href="mailto:hola@pixelia.mx" style="display:inline-flex; align-items:center; padding:17px 28px; border-radius:999px; border:1px solid #D9D5CC; color:#17171A; font-size:16px; font-weight:600;">hola@pixelia.mx</a>
+      </div>
+    </div>
+  </section>
+
+  <footer style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; padding:26px clamp(20px,6vw,72px) 34px; max-width:1240px; margin:0 auto; box-sizing:border-box; border-top:1px solid #E4E1DA; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; color:#8E8B84;">
+    <span>PIXELIA · <span data-lang="es">DISEÑADO PÍXEL A PÍXEL</span><span data-lang="en" style="display:none;">DESIGNED PIXEL BY PIXEL</span></span>
+    <span>© 2026</span>
+  </footer>
+
+  <a id="px-float" href="https://wa.me/527447254322?text=Hola%20Alexis%2C%20estoy%20en%20tu%20sitio%20y%20quiero%20informaci%C3%B3n." target="_blank" rel="noopener" style="position:fixed; right:clamp(16px,4vw,32px); bottom:clamp(16px,4vw,32px); z-index:70; display:inline-flex; align-items:center; gap:10px; padding:14px 20px; border-radius:999px; background:#17171A; color:#F4F2ED; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.16em; box-shadow:0 14px 34px rgba(23,23,26,.22); opacity:0; transform:translateY(14px);">
+    <span style="width:8px; height:8px; border-radius:1px; background:#1D9E75;"></span>
+    <span data-lang="es">ESCRÍBEME</span><span data-lang="en" style="display:none;">MESSAGE ME</span>
+  </a>
+
+</div>
+
+<script src="assets/pixelia-intro.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var root = document.getElementById('px-root');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var lang = 'es';
+  var swapTimers = [];
+  var sweepTimer = null, navRaf = null, headerDark = true;
+
+  /* ---------- idioma ---------------------------------------------- */
+  function paintHeader() {
+    var d = headerDark !== false;
+    var h = document.getElementById('px-header');
+    if (h) {
+      h.style.background = d ? 'rgba(10,10,14,0.34)' : 'rgba(244,242,237,.86)';
+      h.style.borderBottomColor = d ? 'rgba(246,244,239,.10)' : '#E4E1DA';
+    }
+    var nl = document.getElementById('px-navlogo');
+    if (nl) nl.style.color = d ? '#F6F4EF' : '#17171A';
+    root.querySelectorAll('#px-nav a').forEach(function (a) { a.style.color = d ? '#E6E3DC' : '#17171A'; });
+    var b = document.getElementById('px-langbtn');
+    if (b) b.style.borderColor = d ? 'rgba(246,244,239,.28)' : '#D9D5CC';
+    var pill = document.getElementById('px-langpill');
+    if (pill) pill.style.background = d ? '#F6F4EF' : '#17171A';
+    root.querySelectorAll('[data-langlabel]').forEach(function (el) {
+      var on = el.dataset.langlabel === lang;
+      el.style.color = on ? (d ? '#0A0A0E' : '#F4F2ED') : (d ? '#A9A49B' : '#8E8B84');
+    });
+  }
+
+  function fireWave(dur) {
+    var sweep = document.getElementById('px-sweep');
+    ['px-wave-a', 'px-wave-b'].forEach(function (id, i) {
+      var w = document.getElementById(id);
+      if (!w) return;
+      w.style.animation = 'none';
+      void w.offsetWidth;
+      w.style.animation = 'pxWave ' + (dur + i * 140) + 'ms cubic-bezier(.36,0,.24,1) ' + (i * 60) + 'ms both';
+    });
+    if (sweep) {
+      sweep.style.visibility = 'visible';
+      clearTimeout(sweepTimer);
+      sweepTimer = setTimeout(function () { sweep.style.visibility = 'hidden'; }, dur + 300);
+    }
+  }
+
+  function setLang(next, animate) {
+    if (next === lang) return;
+    var prev = lang;
+    lang = next;
+    try { localStorage.setItem('pixelia-lang', next); } catch (e) {}
+    document.documentElement.lang = next;
+
+    var pill = document.getElementById('px-langpill');
+    if (pill) pill.style.transform = next === 'en' ? 'translateX(36px)' : 'none';
+    paintHeader();
+
+    var out = Array.prototype.slice.call(root.querySelectorAll('[data-lang="' + prev + '"]'));
+    var into = Array.prototype.slice.call(root.querySelectorAll('[data-lang="' + next + '"]'));
+
+    if (!animate || reduced) {
+      out.forEach(function (n) { n.style.animation = ''; n.style.display = 'none'; });
+      into.forEach(function (n) { n.style.animation = ''; n.style.display = ''; });
+      return;
+    }
+
+    // una banda de pixeles barre la página; cada cadena se reescribe al pasar
+    var DUR = 980;
+    fireWave(DUR);
+
+    var vw = window.innerWidth || 1;
+    var times = out.map(function (el) {
+      var r = el.getBoundingClientRect();
+      var x = (r.left + r.width * 0.35) / vw;
+      return Math.max(0, Math.min(1, (x + 0.42) / 1.84)) * DUR;
+    });
+
+    swapTimers.forEach(clearTimeout);
+    swapTimers = [];
+    out.forEach(function (n, i) {
+      var d = Math.round(times[i]);
+      n.style.animation = 'pxTextOut 190ms ease ' + d + 'ms both';
+      swapTimers.push(setTimeout(function () {
+        n.style.animation = '';
+        n.style.display = 'none';
+        var m = into[i];
+        if (!m) return;
+        m.style.display = '';
+        m.style.animation = 'pxTextIn 320ms cubic-bezier(.2,.8,.2,1) both';
+      }, d + 190));
+    });
+  }
+
+  try {
+    if (localStorage.getItem('pixelia-lang') === 'en') setLang('en', false);
+  } catch (e) {}
+
+  var langBtn = document.getElementById('px-langbtn');
+  if (langBtn) langBtn.addEventListener('click', function () { setLang(lang === 'es' ? 'en' : 'es', true); });
+
+  /* ---------- entrada: módulo Pixelia Intro (perfil "site") -------- */
+  var intro = document.getElementById('px-intro');
+  var navLogo = document.getElementById('px-navlogo');
+  var ctrl = window.PixeliaIntro.create(intro, { profile: 'site', theme: 'dark', bar: true, autoplay: true });
+  var introLogo = ctrl.logoEl, introBg = ctrl.bgEl, introBar = ctrl.barEl;
+  var introTimer, flyTimer, landTimer;
+
+  function introDone() {
+    if (intro) intro.style.display = 'none';
+    if (navLogo) navLogo.style.animation = 'pxFadeIn 260ms ease both';
+    var f = document.getElementById('px-float');
+    if (f) f.style.animation = 'pxFloatIn 600ms cubic-bezier(.2,.8,.2,1) both';
+  }
+
+  // el logo de la intro vuela desde el centro hasta su lugar en el header
+  function fly() {
+    if (!introLogo || !navLogo) return introDone();
+    var a = introLogo.getBoundingClientRect();
+    var b = navLogo.getBoundingClientRect();
+    if (!a.width || !b.width) return introDone();
+    var k = b.width / a.width;
+    if (introBar) introBar.style.opacity = '0';
+    introLogo.style.transformOrigin = '0 0';
+    introLogo.style.willChange = 'transform';
+    introLogo.style.transition = 'transform 780ms cubic-bezier(.72,0,.24,1)';
+    introLogo.style.transform = 'translate(' + (b.left - a.left) + 'px,' + (b.top - a.top) + 'px) scale(' + k + ')';
+    if (introBg) introBg.style.opacity = '0';
+    landTimer = setTimeout(function () {
+      if (navLogo) navLogo.style.animation = 'pxFadeIn 260ms ease both';
+      introTimer = setTimeout(introDone, 220);
+    }, 700);
+  }
+
+  if (reduced) { introTimer = setTimeout(introDone, 200); }
+  else { flyTimer = setTimeout(fly, 2050); }
+
+  /* ---------- reveals ---------------------------------------------- */
+  var nodes = Array.prototype.slice.call(root.querySelectorAll('[data-reveal]'));
+  function show(el, d) { el.style.animation = 'pxReveal 720ms cubic-bezier(.2,.8,.2,1) ' + d + 'ms both'; }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (ents) {
+      var i = 0;
+      ents.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        show(e.target, reduced ? 0 : i++ * 90);
+        io.unobserve(e.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+    nodes.forEach(function (n) { io.observe(n); });
+  }
+  setTimeout(function () { nodes.forEach(function (n) { if (!n.style.animation) n.style.opacity = '1'; }); }, 3500);
+
+  /* ---------- nav ---------------------------------------------------- */
+  var nav = document.getElementById('px-nav');
+  if (nav) {
+    var mq = window.matchMedia('(min-width: 760px)');
+    var onNav = function () { nav.style.display = mq.matches ? 'flex' : 'none'; };
+    onNav();
+    mq.addEventListener ? mq.addEventListener('change', onNav) : mq.addListener(onNav);
+  }
+
+  paintHeader();
+  var hero = document.getElementById('top');
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      ticking = false;
+      var d = hero ? (window.scrollY < hero.offsetHeight - 72) : true;
+      if (d !== headerDark) { headerDark = d; paintHeader(); }
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- scroll suave + barrido de pixeles --------------------- */
+  function smoothTo(el) {
+    var start = window.scrollY || window.pageYOffset;
+    var end = Math.max(0, el.getBoundingClientRect().top + start - 58);
+    var d = end - start;
+    if (reduced || Math.abs(d) < 4) { window.scrollTo(0, end); return; }
+    var dur = Math.max(560, Math.min(1150, Math.abs(d) * 0.42));
+    fireWave(Math.round(dur * 0.82));
+    var t0 = performance.now();
+    cancelAnimationFrame(navRaf);
+    var ease = function (p) { return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; };
+    var step = function (now) {
+      var p = Math.min(1, (now - t0) / dur);
+      window.scrollTo(0, start + d * ease(p));
+      if (p < 1) navRaf = requestAnimationFrame(step);
+      else {
+        var head = el.querySelector('h2');
+        if (head) { head.style.animation = 'none'; void head.offsetWidth; head.style.animation = 'pxTextIn 520ms cubic-bezier(.2,.8,.2,1) both'; }
+      }
+    };
+    navRaf = requestAnimationFrame(step);
+  }
+
+  root.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a || !root.contains(a)) return;
+    var href = a.getAttribute('href');
+    if (!href || href.length < 2) return;
+    var el = null;
+    try { el = root.querySelector(href); } catch (err) { return; }
+    if (!el) return;
+    e.preventDefault();
+    smoothTo(el);
+  });
+
+  /* ---------- orbe del hero ----------------------------------------- */
+  (function initOrb() {
+    var cv = document.getElementById('px-orb');
+    if (!cv || !hero) return;
+    var ctx = cv.getContext('2d');
+    if (!ctx) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    var w = 0, h = 0;
+
+    function resize() {
+      var r = cv.getBoundingClientRect();
+      w = Math.max(1, r.width); h = Math.max(1, r.height);
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    var count = w < 720 ? 16 : 24;
+    var fil = [];
+    for (var i = 0; i < count; i++) {
+      var cool = i % 2 === 0;
+      fil.push({
+        col: cool ? '127,119,221' : '29,158,117',
+        rad: 0.74 + Math.random() * 0.44,
+        ph: Math.random() * 6.283,
+        sp: (0.16 + Math.random() * 0.42) * (cool ? 1 : -1),
+        a1: 0.05 + Math.random() * 0.11, f1: 2 + ((Math.random() * 4) | 0),
+        a2: 0.02 + Math.random() * 0.06, f2: 5 + ((Math.random() * 7) | 0),
+        lw: 0.6 + Math.random() * 1.9,
+        al: 0.16 + Math.random() * 0.46,
+        arc: 0.55 + Math.random() * 0.45,
+        off: Math.random() * 6.283
+      });
+    }
+
+    var mx = 0, my = 0, tmx = 0, tmy = 0, en = 0, ten = 0;
+    window.addEventListener('mousemove', function (e) {
+      var r = hero.getBoundingClientRect();
+      if (e.clientY < r.top || e.clientY > r.bottom) { ten = 0; return; }
+      tmx = ((e.clientX - r.left) / Math.max(1, r.width) - 0.5) * 2;
+      tmy = ((e.clientY - r.top) / Math.max(1, r.height) - 0.5) * 2;
+      ten = 1;
+    }, { passive: true });
+
+    var SEG = 84;
+    function draw(time) {
+      var t = time / 1000;
+      mx += (tmx - mx) * 0.06; my += (tmy - my) * 0.06;
+      en += (ten - en) * 0.05; ten *= 0.985;
+      ctx.clearRect(0, 0, w, h);
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.lineCap = 'round';
+
+      var cx = w * (w > 900 ? 0.73 : 0.5) + mx * 34;
+      var cy = h * (w > 900 ? 0.5 : 0.36) + my * 26;
+      var R = Math.min(w, h) * (w > 900 ? 0.33 : 0.30) * (1 + en * 0.04);
+
+      var core = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 1.25);
+      core.addColorStop(0, 'rgba(127,119,221,' + (0.16 + en * 0.10) + ')');
+      core.addColorStop(0.55, 'rgba(29,158,117,' + (0.06 + en * 0.05) + ')');
+      core.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = core;
+      ctx.beginPath(); ctx.arc(cx, cy, R * 1.25, 0, 6.2832); ctx.fill();
+
+      for (var i = 0; i < fil.length; i++) {
+        var f = fil[i];
+        var amp = 1 + en * 0.9;
+        ctx.beginPath();
+        for (var s = 0; s <= SEG; s++) {
+          var a = f.off + (s / SEG) * 6.2832 * f.arc;
+          var rr = R * f.rad * (1 + f.a1 * amp * Math.sin(a * f.f1 + t * f.sp * 2.2 + f.ph) + f.a2 * amp * Math.sin(a * f.f2 - t * f.sp * 3.4 + f.ph));
+          var x = cx + Math.cos(a) * rr * (1 + mx * 0.05);
+          var y = cy + Math.sin(a) * rr * (1 + my * 0.05);
+          if (s === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        var flick = 0.78 + 0.22 * Math.sin(t * (2.4 + i * 0.37) + f.ph);
+        ctx.strokeStyle = 'rgba(' + f.col + ',' + (f.al * flick * (0.85 + en * 0.5)) + ')';
+        ctx.lineWidth = f.lw * (1 + en * 0.25);
+        ctx.shadowColor = 'rgba(' + f.col + ',0.9)';
+        ctx.shadowBlur = 14 + en * 10;
+        ctx.stroke();
+      }
+      ctx.shadowBlur = 0;
+      ctx.globalCompositeOperation = 'source-over';
+    }
+
+    if (reduced) { draw(2400); return; }
+
+    var running = true, raf = null;
+    function loop(ts) { if (!running) return; draw(ts); raf = requestAnimationFrame(loop); }
+    raf = requestAnimationFrame(loop);
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) {
+        var on = e[0].isIntersecting;
+        if (on && !running) { running = true; raf = requestAnimationFrame(loop); }
+        else if (!on && running) { running = false; cancelAnimationFrame(raf); }
+      }, { threshold: 0 }).observe(hero);
+    }
+  })();
+
+  /* ---------- parallax de los pixeles del hero ---------------------- */
+  var field = document.getElementById('px-field');
+  if (field && !reduced && window.matchMedia('(pointer:fine)').matches) {
+    window.addEventListener('mousemove', function (e) {
+      var x = (e.clientX / window.innerWidth - 0.5) * 26;
+      var y = (e.clientY / window.innerHeight - 0.5) * 18;
+      field.style.transform = 'translate(' + x + 'px, ' + y + 'px)';
+    }, { passive: true });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pixelia — Intro</title>
+<meta name="description" content="Pieza de introducción animada de Pixelia. Adaptativa a 16:9, 1:1, 4:5 y 9:16 para uso publicitario." />
+<meta name="robots" content="noindex" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='4' y='56' width='17' height='17' rx='2' fill='%237F77DD'/%3E%3Crect x='29' y='30' width='26' height='26' rx='3' fill='%231D9E75'/%3E%3Crect x='70' y='62' width='13' height='13' rx='2' fill='%237F77DD'/%3E%3Crect x='38' y='2' width='15' height='15' rx='2' fill='%231D9E75'/%3E%3Crect x='11' y='22' width='10' height='10' rx='2' fill='%237F77DD'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/pixelia-intro.css" />
+<style>
+  html, body { margin:0; padding:0; height:100%; background:#EDEAE3; -webkit-font-smoothing:antialiased; }
+  body { display:flex; flex-direction:column; font-family:'Manrope',system-ui,sans-serif; color:#17171A; overflow:hidden; }
+  body[data-shell="dark"] { background:#0A0A0E; color:#F6F4EF; }
+
+  #wrap { flex:1; min-height:0; display:flex; align-items:center; justify-content:center; padding:clamp(10px,3vw,34px); }
+  #stage { position:relative; border-radius:10px; overflow:hidden; box-shadow:0 30px 80px rgba(23,23,26,.16); }
+  body[data-shell="dark"] #stage { box-shadow:0 30px 80px rgba(0,0,0,.5); }
+  body.is-clean #wrap { padding:0; }
+  body.is-clean #stage { border-radius:0; box-shadow:none; }
+
+  #bar {
+    flex:none; display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px;
+    padding:12px clamp(12px,4vw,28px) calc(12px + env(safe-area-inset-bottom));
+    border-top:1px solid rgba(23,23,26,.10);
+    font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em;
+    transition:opacity 240ms ease;
+  }
+  body[data-shell="dark"] #bar { border-top-color:rgba(246,244,239,.12); }
+  body.is-clean #bar { display:none; }
+
+  .grp { display:flex; align-items:center; gap:6px; }
+  .grp > span { color:#8E8B84; margin-right:2px; }
+  body[data-shell="dark"] .grp > span { color:#A9A49B; }
+
+  button {
+    appearance:none; cursor:pointer; font:inherit; letter-spacing:inherit; color:inherit;
+    background:transparent; border:1px solid rgba(23,23,26,.16); border-radius:999px;
+    padding:7px 13px; transition:background 200ms ease, border-color 200ms ease, color 200ms ease;
+  }
+  body[data-shell="dark"] button { border-color:rgba(246,244,239,.20); }
+  button:hover { border-color:#7F77DD; }
+  button[aria-pressed="true"] { background:#17171A; border-color:#17171A; color:#F4F2ED; }
+  body[data-shell="dark"] button[aria-pressed="true"] { background:#F6F4EF; border-color:#F6F4EF; color:#0A0A0E; }
+  button:focus-visible { outline:2px solid #7F77DD; outline-offset:3px; }
+
+  .spacer { flex:1; }
+  .hint { color:#8E8B84; letter-spacing:.1em; }
+  body[data-shell="dark"] .hint { color:#A9A49B; }
+
+  @media (max-width: 640px) { .hint { display:none; } }
+</style>
+</head>
+<body data-shell="paper">
+
+<div id="wrap"><div id="stage"></div></div>
+
+<div id="bar">
+  <div class="grp" role="group" aria-label="Formato">
+    <span>FORMATO</span>
+    <button data-fmt="16x9" aria-pressed="true">16:9</button>
+    <button data-fmt="1x1" aria-pressed="false">1:1</button>
+    <button data-fmt="4x5" aria-pressed="false">4:5</button>
+    <button data-fmt="9x16" aria-pressed="false">9:16</button>
+    <button data-fmt="fill" aria-pressed="false">PANTALLA</button>
+  </div>
+  <div class="grp" role="group" aria-label="Tema">
+    <span>TEMA</span>
+    <button data-theme="paper" aria-pressed="true">PAPEL</button>
+    <button data-theme="dark" aria-pressed="false">OSCURO</button>
+  </div>
+  <div class="grp" role="group" aria-label="Idioma">
+    <span>IDIOMA</span>
+    <button data-lang="es" aria-pressed="true">ES</button>
+    <button data-lang="en" aria-pressed="false">EN</button>
+  </div>
+  <div class="grp">
+    <button id="replay">REPETIR</button>
+    <button id="loop" aria-pressed="false">BUCLE</button>
+    <button id="clean">LIMPIO</button>
+  </div>
+  <div class="spacer"></div>
+  <span class="hint">ESPACIO REPETIR · C LIMPIO · ESC SALIR</span>
+</div>
+
+<script src="assets/pixelia-intro.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var RATIOS = { '16x9': 16 / 9, '1x1': 1, '4x5': 4 / 5, '9x16': 9 / 16, 'fill': 0 };
+
+  var q = new URLSearchParams(location.search);
+  var fmt   = RATIOS[q.get('format')] !== undefined ? q.get('format') : '16x9';
+  var theme = q.get('theme') === 'dark' ? 'dark' : 'paper';
+  var lang  = q.get('lang') === 'en' ? 'en' : 'es';
+  var loop  = q.get('loop') === '1' || q.get('embed') === '1';
+  var clean = q.get('clean') === '1' || q.get('embed') === '1';
+
+  var stage = document.getElementById('stage');
+  var wrap = document.getElementById('wrap');
+  var body = document.body;
+
+  var ctrl = window.PixeliaIntro.create(stage, {
+    profile: 'piece', theme: theme, lang: lang, loop: loop, grid: true, tag: true, autoplay: true
+  });
+  ctrl.el.style.position = 'absolute';
+  ctrl.el.style.inset = '0';
+
+  function sizeStage() {
+    var w = wrap.clientWidth, h = wrap.clientHeight;
+    if (w <= 0 || h <= 0) return;
+    var r = RATIOS[fmt];
+    var sw, sh;
+    if (!r) { sw = w; sh = h; }                       // "pantalla": llena el hueco
+    else if (w / h > r) { sh = h; sw = h * r; }       // sobra ancho
+    else { sw = w; sh = w / r; }                      // sobra alto
+    stage.style.width = Math.round(sw) + 'px';
+    stage.style.height = Math.round(sh) + 'px';
+  }
+
+  var bar = document.getElementById('bar');
+  function press(sel, attr, val) {
+    bar.querySelectorAll(sel).forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute(attr) === val));
+    });
+  }
+
+  function applyClean() {
+    body.classList.toggle('is-clean', clean);
+    requestAnimationFrame(sizeStage);
+  }
+
+  bar.querySelectorAll('[data-fmt]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      fmt = b.getAttribute('data-fmt');
+      press('[data-fmt]', 'data-fmt', fmt);
+      sizeStage();
+      ctrl.replay();
+    });
+  });
+
+  bar.querySelectorAll('[data-theme]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      theme = b.getAttribute('data-theme');
+      press('[data-theme]', 'data-theme', theme);
+      body.setAttribute('data-shell', theme);
+      ctrl.setTheme(theme);
+    });
+  });
+
+  bar.querySelectorAll('[data-lang]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      lang = b.getAttribute('data-lang');
+      press('[data-lang]', 'data-lang', lang);
+      document.documentElement.lang = lang;
+      ctrl.setLang(lang);
+    });
+  });
+
+  document.getElementById('replay').addEventListener('click', function () { ctrl.replay(); });
+
+  var loopBtn = document.getElementById('loop');
+  loopBtn.addEventListener('click', function () {
+    loop = !loop;
+    loopBtn.setAttribute('aria-pressed', String(loop));
+    ctrl.setLoop(loop);
+    if (loop) ctrl.replay();
+  });
+
+  document.getElementById('clean').addEventListener('click', function () { clean = true; applyClean(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); ctrl.replay(); }
+    else if (e.key === 'c' || e.key === 'C') { clean = !clean; applyClean(); }
+    else if (e.key === 'Escape' && clean) { clean = false; applyClean(); }
+  });
+
+  window.addEventListener('resize', sizeStage);
+
+  // estado inicial desde la URL
+  press('[data-fmt]', 'data-fmt', fmt);
+  press('[data-theme]', 'data-theme', theme);
+  press('[data-lang]', 'data-lang', lang);
+  loopBtn.setAttribute('aria-pressed', String(loop));
+  body.setAttribute('data-shell', theme);
+  document.documentElement.lang = lang;
+  applyClean();
+  sizeStage();
+})();
+</script>
+</body>
+</html>
