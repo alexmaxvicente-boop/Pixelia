@@ -69,6 +69,12 @@
   letter-spacing: -.035em;
   color: var(--pxi-ink);
   white-space: nowrap;
+  /* El barrido recorta la caja del elemento. Con line-height:1 la caja mide
+     justo 1em, así que ascendentes y descendentes (la "g" de Netforge) se
+     salen y el clip-path las rebana. El padding le da aire dentro de la caja
+     y el margen negativo lo devuelve, para no mover el centrado del logo. */
+  padding: .12em 0 .22em;
+  margin: -.12em 0 -.22em;
   clip-path: inset(0 100% 0 0);
 }
 .pxi-bar {
