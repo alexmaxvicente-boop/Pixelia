@@ -1,0 +1,148 @@
+/* ------------------------------------------------------------------
+   Netforge — intro animation (adaptativa)
+   Un solo módulo, dos perfiles:
+     data-profile="site"   overlay de entrada del sitio (~2.9 s)
+     data-profile="piece"  pieza de 6 s para uso publicitario
+   Todo el movimiento vive en CSS (opacity / transform / clip-path)
+   para que no cueste frames en celulares de gama baja.
+------------------------------------------------------------------ */
+
+.pxi {
+  --pxi-a: #7F77DD;
+  --pxi-b: #1D9E75;
+  --pxi-f: 64px;                       /* unidad tipográfica del logo */
+  --pxi-mb: calc(var(--pxi-f) * 1.12); /* lado del cuadro de pixeles */
+  --pxi-gs: 48px;                      /* paso de la retícula */
+  --pxi-ink: #F6F4EF;
+  --pxi-mute: #A9A49B;
+  --pxi-dot: rgba(246, 244, 239, .085);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+}
+
+.pxi[data-theme="paper"] {
+  --pxi-ink: #17171A;
+  --pxi-mute: #8E8B84;
+  --pxi-dot: #E4E1DA;
+}
+
+.pxi-bg { position: absolute; inset: 0; transition: opacity 620ms ease; }
+.pxi[data-theme="dark"]  .pxi-bg { background: radial-gradient(120% 90% at 50% 50%, #14131C 0%, #0A0A0E 60%, #08080B 100%); }
+.pxi[data-theme="paper"] .pxi-bg { background: #F4F2ED; }
+
+.pxi-grid {
+  position: absolute; inset: 0; opacity: 0;
+  background-image: radial-gradient(var(--pxi-dot) 2px, rgba(0,0,0,0) 2.2px);
+  background-size: var(--pxi-gs) var(--pxi-gs);
+}
+
+.pxi-stage {
+  position: relative;
+  width: 100%;                        /* para que el cierre no herede el ancho del logo */
+  display: flex; flex-direction: column; align-items: center;
+  gap: calc(var(--pxi-f) * .60);
+}
+
+/* el wrapper interior lleva el "settle" para no pisar transforms externos */
+.pxi-settle { display: block; transform-origin: 50% 50%; will-change: transform; }
+
+.pxi-logo {
+  display: flex; align-items: center;
+  gap: calc(var(--pxi-f) * .34);
+}
+.pxi[data-orient="portrait"] .pxi-logo {
+  flex-direction: column;
+  gap: calc(var(--pxi-f) * .34);
+}
+
+.pxi-marks { position: relative; flex: none; width: var(--pxi-mb); height: var(--pxi-mb); }
+.pxi-mark  { position: absolute; border-radius: max(1px, calc(var(--pxi-mb) * .035)); opacity: 0; will-change: transform, opacity; }
+
+.pxi-word {
+  font-weight: 700;
+  font-size: var(--pxi-f);
+  line-height: 1;
+  letter-spacing: -.035em;
+  color: var(--pxi-ink);
+  white-space: nowrap;
+  clip-path: inset(0 100% 0 0);
+}
+.pxi-bar {
+  position: relative; width: min(210px, 42vw); height: 2px;
+  background: rgba(246, 244, 239, .16); overflow: hidden;
+  transition: opacity 320ms ease;
+}
+.pxi[data-theme="paper"] .pxi-bar { background: rgba(23, 23, 26, .12); }
+.pxi-bar > i { display: block; width: 100%; height: 100%; background: var(--pxi-a); transform-origin: 0 50%; transform: scaleX(0); }
+
+.pxi-tag {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: calc(var(--pxi-f) * .24);
+  letter-spacing: .06em;
+  color: var(--pxi-mute);
+  text-align: center;
+  opacity: 0;
+  max-width: 88%;
+  text-wrap: balance;
+}
+.pxi-tag [data-pxi-lang] { display: none; }
+.pxi-tag [data-pxi-lang].is-on { display: inline; }
+
+/* ---------- keyframes ------------------------------------------- */
+@keyframes pxiGridIn  { from { opacity: 0; }                       to { opacity: .5; } }
+@keyframes pxiPop     { from { opacity: 0; transform: scale(.25); } to { opacity: 1; transform: scale(1); } }
+@keyframes pxiPopO    { from { opacity: 0; }                       to { opacity: 1; } }
+@keyframes pxiPopS    { from { transform: scale(.3); }             to { transform: scale(1); } }
+@keyframes pxiWipe    { from { clip-path: inset(0 100% 0 0); }     to { clip-path: inset(0 0 0 0); } }
+@keyframes pxiSettle  { from { transform: scale(1.06); }           to { transform: scale(1); } }
+@keyframes pxiBar     { from { transform: scaleX(0); }             to { transform: scaleX(1); } }
+@keyframes pxiTagIn   { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+
+/* ---------- perfil "site": overlay de entrada (fiel al diseño) --- */
+.pxi[data-profile="site"] {
+  --pxi-f: clamp(40px, 9vw, 76px);
+  --pxi-mb: clamp(52px, 11vw, 84px);
+}
+.pxi[data-profile="site"].is-run .pxi-mark:nth-child(1) { animation: pxiPop 520ms cubic-bezier(.2,.9,.25,1) 120ms both; }
+.pxi[data-profile="site"].is-run .pxi-mark:nth-child(2) { animation: pxiPop 520ms cubic-bezier(.2,.9,.25,1) 300ms both; }
+.pxi[data-profile="site"].is-run .pxi-mark:nth-child(3) { animation: pxiPop 520ms cubic-bezier(.2,.9,.25,1) 480ms both; }
+.pxi[data-profile="site"].is-run .pxi-mark:nth-child(4) { animation: pxiPop 520ms cubic-bezier(.2,.9,.25,1) 660ms both; }
+.pxi[data-profile="site"].is-run .pxi-mark:nth-child(5) { animation: pxiPop 520ms cubic-bezier(.2,.9,.25,1) 840ms both; }
+.pxi[data-profile="site"].is-run .pxi-word { animation: pxiWipe 780ms cubic-bezier(.65,0,.35,1) 1000ms both; }
+.pxi[data-profile="site"].is-run .pxi-bar > i { animation: pxiBar 2100ms cubic-bezier(.4,0,.2,1) 150ms both; }
+
+/* ---------- perfil "piece": 6 s, pieza publicitaria -------------- */
+.pxi[data-profile="piece"].is-run .pxi-grid { animation: pxiGridIn 900ms cubic-bezier(.645,.045,.355,1) 0ms both; }
+.pxi[data-profile="piece"].is-run .pxi-mark {
+  animation: pxiPopO 600ms cubic-bezier(.215,.61,.355,1) var(--d) both,
+             pxiPopS 600ms cubic-bezier(.34,1.5,.6,1)     var(--d) both;
+}
+.pxi[data-profile="piece"].is-run .pxi-mark:nth-child(1) { --d:  900ms; }
+.pxi[data-profile="piece"].is-run .pxi-mark:nth-child(2) { --d: 1300ms; }
+.pxi[data-profile="piece"].is-run .pxi-mark:nth-child(3) { --d: 1700ms; }
+.pxi[data-profile="piece"].is-run .pxi-mark:nth-child(4) { --d: 2100ms; }
+.pxi[data-profile="piece"].is-run .pxi-mark:nth-child(5) { --d: 2500ms; }
+.pxi[data-profile="piece"].is-run .pxi-word   { animation: pxiWipe 1200ms cubic-bezier(.645,.045,.355,1) 3000ms both; }
+.pxi[data-profile="piece"].is-run .pxi-settle { animation: pxiSettle 4900ms cubic-bezier(.645,.045,.355,1) 800ms both; }
+.pxi[data-profile="piece"].is-run .pxi-tag    { animation: pxiTagIn 1100ms cubic-bezier(.215,.61,.355,1) 4400ms both; }
+
+/* ---------- estado final estático (reduced motion / fin) --------- */
+.pxi.is-done .pxi-grid   { opacity: .5; }
+.pxi.is-done .pxi-mark   { opacity: 1; transform: none; }
+.pxi.is-done .pxi-word   { clip-path: inset(0 0 0 0); }
+.pxi.is-done .pxi-bar > i{ transform: scaleX(1); }
+.pxi.is-done .pxi-tag    { opacity: 1; transform: none; }
+.pxi.is-done .pxi-settle { transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pxi, .pxi * { animation: none !important; transition-duration: 1ms !important; }
+  .pxi .pxi-grid   { opacity: .5; }
+  .pxi .pxi-mark   { opacity: 1; transform: none; }
+  .pxi .pxi-word   { clip-path: inset(0 0 0 0); }
+  .pxi .pxi-bar > i{ transform: scaleX(1); }
+  .pxi .pxi-tag    { opacity: 1; transform: none; }
+}
