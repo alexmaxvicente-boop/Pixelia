@@ -2,997 +2,763 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tartas La Madresota — Arma tu tarta</title>
-<meta name="description" content="Arma tu tarta de fruta natural y pídela por WhatsApp. Desde $50. Ciudad de México.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Tartas La Madresota">
-<meta property="og:description" content="Arma tu tarta de fruta natural y pídela por WhatsApp. Desde $50. CDMX.">
-<meta property="og:image" content="img/hero.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FCE9AB">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%23C42B34'/><circle cx='16' cy='16' r='7' fill='%23FCE9AB'/></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,700;6..96,900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Netforge — Diseño de páginas web en México</title>
+<meta name="description" content="Netforge diseña y desarrolla páginas web para negocios de todo México. Sitios rápidos, hechos a mano, pensados para que te escriban por WhatsApp." />
+
+<!-- SEO
+     OJO: cuando netforge.mx esté en línea hay que cambiar el dominio en los
+     4 lugares marcados con [DOMINIO] más abajo, y en "url" del JSON-LD. -->
+<link rel="canonical" href="https://pixelia-two.vercel.app/" /> <!-- [DOMINIO] -->
+<meta name="robots" content="index,follow" />
+<meta name="geo.region" content="MX" />
+<meta name="theme-color" content="#0A0A0E" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="es_MX" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:url" content="https://pixelia-two.vercel.app/" /> <!-- [DOMINIO] -->
+<meta property="og:site_name" content="Netforge" />
+<meta property="og:title" content="Netforge — Diseño de páginas web en México" />
+<meta property="og:description" content="Diseño páginas web a mano para negocios de todo México. Rápidas, claras, y hechas para que la gente te escriba." />
+<!-- Tarjeta de marca para WhatsApp, Facebook y demás. Sin esto el rastreador
+     agarra la primera imagen de la página, que es una captura del portafolio. -->
+<meta property="og:image" content="https://pixelia-two.vercel.app/assets/og-netforge.jpg" /> <!-- [DOMINIO] -->
+<meta property="og:image:secure_url" content="https://pixelia-two.vercel.app/assets/og-netforge.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:alt" content="Netforge — diseño de páginas web en México" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://pixelia-two.vercel.app/assets/og-netforge.jpg" /> <!-- [DOMINIO] -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='4' y='56' width='17' height='17' rx='2' fill='%237F77DD'/%3E%3Crect x='29' y='30' width='26' height='26' rx='3' fill='%231D9E75'/%3E%3Crect x='70' y='62' width='13' height='13' rx='2' fill='%237F77DD'/%3E%3Crect x='38' y='2' width='15' height='15' rx='2' fill='%231D9E75'/%3E%3Crect x='11' y='22' width='10' height='10' rx='2' fill='%237F77DD'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="assets/fonts.css" />
+<link rel="stylesheet" href="assets/netforge-intro.css" />
 <style>
-  *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0; background: #FCE9AB; color: #C42B34;
-    font-family: "DM Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased;
-  }
-  a { color: #C42B34; text-decoration: none; }
-  button { font-family: inherit; cursor: pointer; }
-  img { display: block; }
-
-  @keyframes slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-  @keyframes spin  { to { transform: rotate(360deg); } }
-  @keyframes bob   { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
-  @keyframes pop   { from { opacity: 0; transform: scale(0.82); } to { opacity: 1; transform: scale(1); } }
-
-  .page { container-type: inline-size; max-width: 100%; overflow-x: clip; }
-
-  /* ---------- Botones: relleno que avanza de izquierda a derecha ---------- */
-  .btn {
-    display: inline-flex; align-items: center; gap: 9px; min-height: 54px;
-    padding: 17px 30px; color: #FCE9AB;
-    font-size: 13px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
-    background-color: #C42B34;
-    background-image: linear-gradient(#FC8A2D, #FC8A2D);
-    background-repeat: no-repeat; background-position: left center; background-size: 0% 100%;
-    transition: background-size 340ms cubic-bezier(.2,.85,.2,1), letter-spacing 340ms ease, transform 120ms ease;
-    border: 0;
-  }
-  .btn:hover, .btn:focus-visible { background-size: 100% 100%; letter-spacing: 0.3em; color: #FCE9AB; }
-  .btn:active { transform: translateY(2px); }
-  .btn--sm { min-height: 46px; padding: 12px 16px; font-size: 12px; }
-  .btn--sm:hover, .btn--sm:focus-visible { letter-spacing: 0.26em; }
-
-  /* Botón fantasma: se llena de abajo hacia arriba */
-  .btn-ghost {
-    display: inline-flex; align-items: center; min-height: 54px; padding: 17px 28px;
-    border: 1.5px solid #C42B34; color: #C42B34;
-    font-size: 13px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
-    background-image: linear-gradient(#C42B34, #C42B34);
-    background-repeat: no-repeat; background-position: bottom center; background-size: 100% 0%;
-    transition: background-size 340ms cubic-bezier(.2,.85,.2,1), color 200ms ease 80ms, transform 120ms ease;
-  }
-  .btn-ghost:hover, .btn-ghost:focus-visible { background-size: 100% 100%; color: #FCE9AB; }
-  .btn-ghost:active { transform: translateY(2px); }
-  .btn-ghost--cream {
-    min-height: 46px; padding: 13px 20px; border-color: #FCE9AB; color: #FCE9AB; font-size: 12px;
-    background-image: linear-gradient(#FCE9AB, #FCE9AB);
-    transition: background-size 320ms cubic-bezier(.2,.85,.2,1), color 200ms ease 60ms, transform 120ms ease;
-  }
-  .btn-ghost--cream:hover, .btn-ghost--cream:focus-visible { color: #C42B34; }
-
-  :focus-visible { outline: 3px solid #FC8A2D; outline-offset: 3px; }
-
-  /* ---------- Encabezado ---------- */
-  .header {
-    position: sticky; top: 0; z-index: 50; background: #FCE9AB;
-    padding: 14px 22px; display: flex; align-items: center; justify-content: space-between; gap: 14px;
-    border-bottom: 1.5px solid rgba(196,43,52,0.2);
-  }
-  .wordmark {
-    font-family: 'Bodoni Moda', serif; font-weight: 900; font-size: 16px;
-    letter-spacing: 0.22em; text-transform: uppercase; white-space: nowrap; color: #C42B34;
-  }
-
-  /* ---------- Portada ---------- */
-  .hero { padding: 26px 22px 0; position: relative; }
-  .eyebrow {
-    font-size: 12px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase;
-    color: #DC4F7C; margin: 0 0 22px;
-  }
-  .hero-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 24px; align-items: center;
-  }
-  .hero h1 {
-    font-family: 'Bodoni Moda', serif; font-weight: 900;
-    font-size: clamp(52px, 12cqw, 130px); line-height: 0.84; letter-spacing: -0.02em;
-    margin: 0; color: #C42B34; text-transform: uppercase;
-  }
-  .hero h2 {
-    font-family: 'Bodoni Moda', serif; font-weight: 400; font-style: italic;
-    font-size: clamp(34px, 8cqw, 86px); line-height: 0.95; margin: 4px 0 18px; color: #DC4F7C;
-  }
-  .hero p.lede {
-    font-size: clamp(17px, 2.2cqw, 21px); line-height: 1.4; margin: 0 0 26px;
-    max-width: 34ch; color: #C42B34; text-wrap: pretty;
-  }
-  .hero .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
-  .round-photo {
-    width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 999px;
-    filter: saturate(1.22) contrast(1.08) brightness(1.04);
-  }
-  .stamp {
-    position: absolute; top: -6px; right: 4%;
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 104px; height: 104px; border-radius: 999px; background: #9E9820; color: #FCE9AB;
-    font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
-    text-align: center; line-height: 1.3; animation: spin 22s linear infinite;
-  }
-
-  .divider { display: block; width: 100%; height: auto; }
-
-  /* ---------- Cintillo de frutas ---------- */
-  .ticker { background: #C42B34; color: #FCE9AB; overflow: hidden; padding: 15px 0; }
-  .ticker-track { display: flex; width: max-content; animation: slide 26s linear infinite; }
-  .ticker-run {
-    display: flex; gap: 34px; padding-right: 34px;
-    font-size: 12px; font-weight: 700; letter-spacing: 0.26em; text-transform: uppercase; white-space: nowrap;
-  }
-
-  /* ---------- Secciones ---------- */
-  section[id] { scroll-margin-top: 76px; }
-  .h-section {
-    font-family: 'Bodoni Moda', serif; font-weight: 900;
-    line-height: 0.94; margin: 0 0 10px; text-transform: uppercase;
-  }
-
-  /* ---------- Arma tu tarta ---------- */
-  .builder { background: #FCE9AB; padding: 58px 22px; }
-  .builder .h-section { font-size: clamp(34px, 8cqw, 78px); color: #C42B34; }
-  .builder .intro {
-    margin: 0 0 34px; font-size: 16px; line-height: 1.5; color: #9E9820;
-    max-width: 48ch; text-wrap: pretty;
-  }
-  .builder-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 34px; align-items: start;
-  }
-  .step-label {
-    font-size: 11px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase;
-    color: #C42B34; margin: 0 0 12px;
-  }
-  .step-label span { color: #9E9820; }
-  .step-help { font-size: 13px; line-height: 1.45; color: #9E9820; margin: 0 0 12px; }
-  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
-
-  .pill {
-    display: inline-flex; align-items: center; white-space: nowrap; min-height: 44px;
-    padding: 12px 18px; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
-    border: 1.5px solid var(--pill); color: var(--pill); background: transparent;
-    background-image: linear-gradient(var(--pill), var(--pill));
-    background-repeat: no-repeat; background-position: left center; background-size: 0% 100%;
-    transition: background-size 300ms cubic-bezier(.2,.85,.2,1), color 200ms ease, opacity 200ms ease, transform 120ms ease;
-  }
-  .pill:hover, .pill:focus-visible { background-size: 100% 100%; color: #FCE9AB; }
-  .pill:active { transform: translateY(2px); }
-  .pill.is-on { background-size: 100% 100%; color: #FCE9AB; }
-  .pill--size { --pill: #C42B34; }
-  /* Naranja quemado: es el naranja de la paleta, un tono más profundo
-     para que la letra crema siga leyéndose dentro del botón. */
-  .pill--fruit { --pill: #D2691E; }
-  .pill.is-full { opacity: 0.45; cursor: default; }
-  .pill.is-full:hover { background-size: 0% 100%; color: var(--pill); }
-  .pill.is-full.is-on:hover { background-size: 100% 100%; color: #FCE9AB; }
-
-  .preview-card {
-    background: #DC4F7C; padding: 22px; display: flex; flex-direction: column; gap: 18px;
-  }
-  .preview-card .step-label { color: #FCE9AB; margin: 0; }
-  .preview-card h3 {
-    font-family: 'Bodoni Moda', serif; font-weight: 700;
-    font-size: clamp(24px, 3.4cqw, 34px); line-height: 1.05; margin: 0; color: #FCE9AB;
-  }
-  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; min-height: 26px; }
-  .price-row {
-    display: flex; align-items: center; justify-content: space-between; gap: 14px;
-    padding-top: 12px; border-top: 1.5px solid rgba(252,233,171,0.45);
-  }
-  .price { font-family: 'Bodoni Moda', serif; font-weight: 700; font-size: 34px; color: #FCE9AB; }
-  .hint { margin: 0; font-size: 13px; line-height: 1.5; color: rgba(252,233,171,0.85); }
-
-  /* ---------- Pedido: varias tartas antes de mandar el WhatsApp ---------- */
-  .btn--block { justify-content: center; width: 100%; }
-  .order {
-    display: flex; flex-direction: column; gap: 10px;
-    padding-top: 14px; border-top: 1.5px solid rgba(252,233,171,0.45);
-  }
-  .order-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-  .order-item {
-    display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
-    font-size: 14px; line-height: 1.35; color: #FCE9AB; animation: pop 260ms ease both;
-  }
-  .order-item .txt { flex: 1; }
-  .order-item .txt b { font-weight: 700; }
-  .order-item .txt span { display: block; font-size: 12px; color: rgba(252,233,171,0.8); }
-  .order-del {
-    flex: none; width: 32px; height: 32px; padding: 0; line-height: 1; font-size: 17px;
-    border: 1.5px solid rgba(252,233,171,0.6); background: transparent; color: #FCE9AB;
-    transition: background-color 180ms ease, color 180ms ease, transform 120ms ease;
-  }
-  .order-del:hover { background-color: #FCE9AB; color: #DC4F7C; }
-  .order-del:active { transform: translateY(2px); }
-  /* "Agregar otra": relleno crema sobre el rosa de la tarjeta, para que se vea.
-     Al pasar el cursor se invierte a rojo con letra crema. */
-  .btn-add {
-    display: inline-flex; align-items: center; justify-content: center; border: 0;
-    min-height: 46px; padding: 13px 20px;
-    font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
-    background-color: #FCE9AB; color: #C42B34;
-    background-image: linear-gradient(#C42B34, #C42B34);
-    background-repeat: no-repeat; background-position: left center; background-size: 0% 100%;
-    transition: background-size 320ms cubic-bezier(.2,.85,.2,1), color 200ms ease, transform 120ms ease;
-  }
-  .btn-add:hover, .btn-add:focus-visible { background-size: 100% 100%; color: #FCE9AB; }
-  .btn-add:active { transform: translateY(2px); }
-  .btn-add[disabled] { opacity: 0.45; cursor: default; }
-  .btn-add[disabled]:hover { background-size: 0% 100%; color: #C42B34; }
-
-  /* ---------- Etiquetas de fruta (sistema reutilizable) ---------- */
-  .chip {
-    display: inline-flex; align-items: center; gap: 6px; border: 0;
-    padding: 6px 11px; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
-    background: var(--chip-bg); color: var(--chip-fg); animation: pop 260ms ease both;
-  }
-  /* Sobre el rojo de la sección, la etiqueta de fresa es del mismo color:
-     un filo delgado la mantiene legible sin cambiar la paleta. */
-  .menu .chip { box-shadow: 0 0 0 1.5px rgba(252,233,171,0.55); }
-  button.chip { cursor: pointer; padding: 6px 10px; transition: opacity 180ms ease, transform 120ms ease; }
-  button.chip:hover { opacity: 0.8; }
-  button.chip:active { transform: translateY(2px); }
-
-  /* ---------- Menú: las seis ---------- */
-  .menu { background: #C42B34; padding: 58px 22px; }
-  .menu .eyebrow { color: #FCE9AB; margin: 0 0 14px; }
-  .menu .h-section { font-size: clamp(36px, 9cqw, 84px); color: #FCE9AB; margin-bottom: 34px; }
-  .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 36px 24px; }
-  .tarta { display: flex; flex-direction: column; gap: 13px; }
-  .tarta .frame { overflow: hidden; }
-  .tarta img {
-    width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover;
-    filter: saturate(1.2) contrast(1.07) brightness(1.03);
-    transition: transform 620ms cubic-bezier(.2,.85,.2,1), filter 400ms ease;
-  }
-  .tarta:hover img { transform: scale(1.07); filter: saturate(1.35) contrast(1.1) brightness(1.06); }
-  .tarta h3 {
-    font-family: 'Bodoni Moda', serif; font-weight: 700; font-size: 26px;
-    line-height: 1.05; margin: 0; color: #FCE9AB;
-  }
-  .tarta .note { margin: -4px 0 0; font-size: 15px; line-height: 1.4; color: rgba(252,233,171,0.92); }
-  .tarta .price-row { margin-top: auto; padding-top: 8px; border-top-color: rgba(252,233,171,0.4); }
-  .tarta .price { font-size: 28px; }
-
-  /* ---------- Cómo pedir ---------- */
-  .how { background: #FC8A2D; padding: 58px 22px; }
-  .how .h-section { font-size: clamp(32px, 8cqw, 72px); color: #FCE9AB; margin-bottom: 32px; }
-  .how-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 28px; }
-  .how-num { font-family: 'Bodoni Moda', serif; font-size: 52px; line-height: 1; margin: 0 0 8px; color: #C42B34; }
-  .how h3 { font-family: 'Bodoni Moda', serif; font-weight: 700; font-size: 21px; margin: 0 0 6px; color: #FCE9AB; }
-  .how p { margin: 0; font-size: 15px; line-height: 1.5; color: rgba(252,233,171,0.88); }
-
-  /* ---------- Galería ---------- */
-  .gallery { padding: 58px 0 0; }
-  .gallery h2 {
-    font-family: 'Bodoni Moda', serif; font-weight: 400; font-style: italic;
-    font-size: clamp(32px, 8cqw, 78px); line-height: 1; margin: 0 22px 26px; color: #DC4F7C;
-  }
-  .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 3px; }
-  .gallery .frame { overflow: hidden; }
-  .gallery img {
-    width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover;
-    filter: saturate(1.18) contrast(1.06) brightness(1.03);
-    transition: transform 700ms cubic-bezier(.2,.85,.2,1);
-  }
-  .gallery .frame:hover img { transform: scale(1.08); }
-
-  /* ---------- Preguntas ---------- */
-  .faq { padding: 58px 22px; max-width: 820px; margin: 0 auto; }
-  .faq h2 {
-    font-family: 'Bodoni Moda', serif; font-weight: 700;
-    font-size: clamp(28px, 6cqw, 54px); line-height: 1; margin: 0 0 26px; color: #C42B34;
-  }
-  .faq-item { border-top: 1.5px solid rgba(196,43,52,0.28); }
-  .faq-q {
-    width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px;
-    text-align: left; background: transparent; border: 0; padding: 20px 0; min-height: 60px;
-    font-size: 17px; font-weight: 500; color: #C42B34;
-    transition: color 180ms ease, padding-left 240ms ease;
-  }
-  .faq-q:hover { color: #FC8A2D; padding-left: 8px; }
-  .faq-icon {
-    flex: none; font-family: 'Bodoni Moda', serif; font-size: 26px; color: #FC8A2D;
-    transition: transform 220ms ease;
-  }
-  .faq-q[aria-expanded="true"] .faq-icon { transform: rotate(45deg); }
-  .faq-a { display: none; }
-  .faq-a.is-open { display: block; }
-  .faq-a p { margin: 0; padding: 0 0 22px; font-size: 16px; line-height: 1.55; color: #9E9820; max-width: 58ch; text-wrap: pretty; }
-
-  /* ---------- Pie ---------- */
-  .footer { background: #9E9820; color: #FCE9AB; padding: 52px 22px 108px; }
-  .footer .brand {
-    font-family: 'Bodoni Moda', serif; font-weight: 900;
-    font-size: clamp(30px, 8cqw, 70px); line-height: 0.95; margin: 0 0 28px; text-transform: uppercase;
-  }
-  .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 26px; }
-  .footer h3 {
-    font-size: 11px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase;
-    color: rgba(252,233,171,0.65); margin: 0 0 10px;
-  }
-  .footer .links { display: flex; flex-direction: column; gap: 7px; font-size: 16px; }
-  .footer a { color: #FCE9AB; transition: color 180ms ease; }
-  .footer a:hover { color: #FC8A2D; }
-  .footer p { margin: 0; font-size: 16px; line-height: 1.6; color: rgba(252,233,171,0.9); }
-
-  /* ---------- Botón flotante de WhatsApp ---------- */
-  .float-wrap { position: sticky; bottom: 0; z-index: 60; height: 0; }
-  .float-wa {
-    position: absolute; right: 18px; bottom: 20px; min-height: 56px; padding: 17px 22px;
-    white-space: nowrap; animation: bob 3.4s ease-in-out infinite;
-  }
+  html, body { margin:0; padding:0; background:#F4F2ED; -webkit-font-smoothing:antialiased; }
+  body { overflow-x:hidden; }
+  a { color:#7F77DD; text-decoration:none; }
+  a:hover { color:#1D9E75; }
+  @keyframes pxFloat { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-14px); } }
+  @keyframes pxReveal { from { opacity:0; transform:translateY(22px); } to { opacity:1; transform:none; } }
+  @keyframes pxTextOut { to { opacity:0; filter:blur(4px); } }
+  @keyframes pxTextIn { from { opacity:0; filter:blur(4px); } to { opacity:1; filter:none; } }
+  @keyframes pxWave { from { transform:translateX(-42vw); } to { transform:translateX(142vw); } }
+  @keyframes pxFadeIn { from { opacity:0; } to { opacity:1; } }
+  @keyframes pxFloatIn { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+  @keyframes pxHint { 0%,100% { transform:translateY(0); opacity:.5; } 50% { transform:translateY(7px); opacity:1; } }
   @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .ticker-track, .stamp, .float-wa { animation: none; }
-    * { transition-duration: 1ms !important; }
+    *, *::before, *::after { animation-duration:1ms !important; animation-delay:0ms !important; transition-duration:1ms !important; }
   }
+
+  /* el overlay de entrada aloja el módulo de intro */
+  #px-intro > .pxi { position:absolute; inset:0; }
+
+  /* hover del caso navegable (era style-hover en el archivo de diseño) */
+  .px-live { transition:border-color 240ms ease, transform 420ms cubic-bezier(.2,.8,.2,1); }
+  .px-live:hover { border-color:#7F77DD !important; transform:translateY(-3px); }
+
+  /* respaldo cuando aún no está la captura del proyecto */
+  .px-shot { position:relative; }
+  .px-shot > img { position:absolute; inset:0; }
+  .px-ph { position:absolute; inset:0; display:flex; flex-direction:column; align-items:flex-start; gap:7px; padding:20px;
+           background-image:radial-gradient(rgba(246,244,239,.10) 1.6px, rgba(0,0,0,0) 1.7px); background-size:22px 22px; background-color:#17171A; }
+  .px-ph b { font:500 11px 'IBM Plex Mono', monospace; letter-spacing:.16em; color:#F4F2ED; }
+  .px-ph s { text-decoration:none; font:400 11px 'IBM Plex Mono', monospace; letter-spacing:.14em; color:#8E8B84; }
+  .px-ph em { width:11px; height:11px; border-radius:2px; background:#7F77DD; margin-bottom:9px; }
+
+  a:focus-visible, button:focus-visible { outline:2px solid #7F77DD; outline-offset:3px; border-radius:6px; }
 </style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Netforge",
+  "description": "Diseño y desarrollo de páginas web para negocios de todo México.",
+  "url": "https://pixelia-two.vercel.app/",
+  "email": "hola@netforge.mx",
+  "telephone": "+52-744-725-4322",
+  "priceRange": "$$",
+  "areaServed": { "@type": "Country", "name": "México" },
+  "address": { "@type": "PostalAddress", "addressCountry": "MX" },
+  "knowsLanguage": ["es-MX", "en-US"],
+  "founder": { "@type": "Person", "name": "Alexis Vicente" }
+}
+</script>
 </head>
 <body>
-<div class="page">
 
-  <header class="header">
-    <a href="#top" class="wordmark">Madresota</a>
-    <a href="#arma" class="btn btn--sm">Arma tu tarta</a>
+<div id="px-root" style="position:relative; background:radial-gradient(980px 660px at 84% 4%, rgba(127,119,221,.20), rgba(127,119,221,0) 62%), radial-gradient(820px 620px at 2% 40%, rgba(29,158,117,.14), rgba(29,158,117,0) 60%), radial-gradient(900px 640px at 98% 74%, rgba(127,119,221,.13), rgba(127,119,221,0) 62%), radial-gradient(760px 520px at 20% 96%, rgba(29,158,117,.10), rgba(29,158,117,0) 60%), radial-gradient(#E1DDD2 1.7px, rgba(0,0,0,0) 1.8px) 0 0/34px 34px, #F1EEE7; color:#17171A; font-family:'Manrope',system-ui,sans-serif; overflow-x:hidden;">
+
+  <div id="px-sweep" style="position:fixed; inset:0; z-index:80; overflow:hidden; pointer-events:none; visibility:hidden;">
+    <div id="px-wave-a" style="position:absolute; top:0; bottom:0; left:0; width:30vw; opacity:.5; background:repeating-conic-gradient(#7F77DD 0% 25%, rgba(0,0,0,0) 0% 50%) 0 0/14px 14px; -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0),#000 34%,#000 66%,rgba(0,0,0,0)); mask-image:linear-gradient(90deg,rgba(0,0,0,0),#000 34%,#000 66%,rgba(0,0,0,0)); transform:translateX(-42vw);"></div>
+    <div id="px-wave-b" style="position:absolute; top:0; bottom:0; left:0; width:16vw; opacity:.42; background:repeating-conic-gradient(#1D9E75 0% 25%, rgba(0,0,0,0) 0% 50%) 0 0/22px 22px; -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0),#000 40%,#000 60%,rgba(0,0,0,0)); mask-image:linear-gradient(90deg,rgba(0,0,0,0),#000 40%,#000 60%,rgba(0,0,0,0)); transform:translateX(-42vw);"></div>
+  </div>
+
+  <!-- entrada: la animación de Netforge Intro, perfil "site" -->
+  <div id="px-intro" style="position:fixed; inset:0; z-index:90;"></div>
+
+  <header id="px-header" style="position:fixed; top:0; left:0; right:0; z-index:60; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px clamp(18px,5vw,56px); background:rgba(10,10,14,0); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid rgba(246,244,239,.10); transition:background 320ms ease, border-color 320ms ease;">
+    <a id="px-navlogo" href="#top" style="display:flex; align-items:center; gap:9px; color:#17171A; opacity:0;">
+      <div style="position:relative; width:22px; height:22px;">
+        <div style="position:absolute; left:4%; top:56%; width:17%; height:17%; border-radius:1px; background:#7F77DD;"></div>
+        <div style="position:absolute; left:29%; top:30%; width:26%; height:26%; border-radius:1px; background:#1D9E75;"></div>
+        <div style="position:absolute; left:70%; top:62%; width:13%; height:13%; border-radius:1px; background:#7F77DD;"></div>
+        <div style="position:absolute; left:38%; top:2%; width:15%; height:15%; border-radius:1px; background:#1D9E75;"></div>
+      </div>
+      <span style="font-size:21px; font-weight:700; letter-spacing:-.03em;">Netforge</span>
+    </a>
+    <div style="display:flex; align-items:center; gap:clamp(14px,3vw,28px);">
+      <nav id="px-nav" style="display:none; gap:26px; font-size:14px; font-weight:500;">
+        <a href="#trabajo" style="color:#17171A;"><span data-lang="es">Trabajo</span><span data-lang="en" style="display:none;">Work</span></a>
+        <a href="#paquetes" style="color:#17171A;"><span data-lang="es">Paquetes</span><span data-lang="en" style="display:none;">Packages</span></a>
+        <a href="#proceso" style="color:#17171A;"><span data-lang="es">Proceso</span><span data-lang="en" style="display:none;">Process</span></a>
+      </nav>
+      <button id="px-langbtn" aria-label="Español / English" style="position:relative; display:flex; align-items:center; appearance:none; background:transparent; border:1px solid #D9D5CC; border-radius:999px; padding:4px; cursor:pointer; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em;">
+        <span id="px-langpill" style="position:absolute; left:4px; top:4px; width:36px; height:24px; border-radius:999px; background:#17171A; transition:transform 480ms cubic-bezier(.65,0,.35,1);"></span>
+        <span data-langlabel="es" style="position:relative; width:36px; line-height:24px; text-align:center; color:#F4F2ED; transition:color 320ms ease;">ES</span>
+        <span data-langlabel="en" style="position:relative; width:36px; line-height:24px; text-align:center; color:#8E8B84; transition:color 320ms ease;">EN</span>
+      </button>
+    </div>
   </header>
 
-  <section id="top" class="hero">
-    <p class="eyebrow">Ciudad de México — Fruta natural</p>
-    <div class="hero-grid">
-      <div>
-        <h1>Tartas</h1>
-        <h2>la madresota</h2>
-        <p class="lede">Tú la armas, nosotras la horneamos. Elige tu fruta, mira el precio y mándanos el pedido por WhatsApp en un toque. <span style="color:#FC8A2D;">Desde $50.</span></p>
-        <div class="cta-row">
-          <a href="#arma" class="btn">Empezar</a>
-          <a href="#menu" class="btn-ghost">Ver las seis</a>
-        </div>
-      </div>
-      <div style="position: relative;">
-        <img class="round-photo" src="img/hero.jpg" width="1000" height="1000" alt="Tarta grande de fresa, uva verde y zarzamora junto a fruta recién rebanada">
-        <span class="stamp" aria-hidden="true">Hecha<br>al<br>momento</span>
-      </div>
+  <section id="top" style="position:relative; min-height:100svh; display:flex; flex-direction:column; justify-content:center; padding:110px clamp(20px,6vw,72px) 72px; box-sizing:border-box; overflow:hidden; background:radial-gradient(120% 90% at 78% 44%, #14131C 0%, #0A0A0E 58%, #08080B 100%);">
+    <canvas id="px-orb" aria-hidden="true" style="position:absolute; inset:0; width:100%; height:100%; display:block; pointer-events:none;"></canvas>
+    <div style="position:relative; z-index:1; width:100%; max-width:1240px; margin:0 auto;">
+    <div id="px-field" aria-hidden="true" style="position:absolute; inset:0; pointer-events:none; transition:transform 700ms cubic-bezier(.2,.8,.2,1);">
+      <div style="position:absolute; left:78%; top:18%; width:14px; height:14px; border-radius:2px; background:#7F77DD; opacity:.9; animation:pxFloat 7s ease-in-out infinite;"></div>
+      <div style="position:absolute; left:88%; top:38%; width:8px; height:8px; border-radius:2px; background:#1D9E75; animation:pxFloat 9s ease-in-out infinite 1.2s;"></div>
+      <div style="position:absolute; left:69%; top:64%; width:22px; height:22px; border-radius:3px; background:#1D9E75; opacity:.18; animation:pxFloat 11s ease-in-out infinite .6s;"></div>
+      <div style="position:absolute; left:92%; top:74%; width:11px; height:11px; border-radius:2px; background:#7F77DD; opacity:.35; animation:pxFloat 8s ease-in-out infinite 2s;"></div>
+      <div style="position:absolute; left:6%; top:80%; width:9px; height:9px; border-radius:2px; background:#7F77DD; opacity:.5; animation:pxFloat 10s ease-in-out infinite 1.6s;"></div>
+    </div>
+
+    <p data-reveal="" style="margin:0 0 clamp(20px,4vw,30px); font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.2em; color:#A9A49B; opacity:0;"><span data-lang="es">TODO MÉXICO · DISEÑO WEB</span><span data-lang="en" style="display:none;">MEXICO-WIDE · WEB DESIGN</span></p>
+
+    <h1 data-reveal="" style="margin:0; font-size:clamp(42px,9.5vw,104px); line-height:.98; letter-spacing:-.04em; font-weight:800; max-width:14ch; text-wrap:balance; color:#F6F4EF; opacity:0;"><span data-lang="es">Tu negocio ya es bueno. Ahora que se vea.</span><span data-lang="en" style="display:none;">Your business is already good. Now let it show.</span></h1>
+
+    <p data-reveal="" style="margin:clamp(24px,4vw,34px) 0 0; max-width:46ch; font-size:clamp(17px,2.2vw,21px); line-height:1.55; color:#C6C1B8; text-wrap:pretty; opacity:0;"><span data-lang="es">Diseño páginas web a mano para negocios de todo México. Rápidas, claras, y hechas para que la gente te escriba — no para ganar un premio.</span><span data-lang="en" style="display:none;">I hand-build websites for businesses across Mexico. Fast, clear, and made so people actually message you — not to win an award.</span></p>
+
+    <div data-reveal="" style="display:flex; flex-wrap:wrap; gap:14px; margin-top:clamp(30px,5vw,44px); opacity:0;">
+      <a href="https://wa.me/527447254322?text=Hola%2C%20equipo%20Netforge.%20Vi%20su%20sitio%20y%20me%20interesa%20una%20p%C3%A1gina%20para%20mi%20negocio." data-wa-es="https://wa.me/527447254322?text=Hola%2C%20equipo%20Netforge.%20Vi%20su%20sitio%20y%20me%20interesa%20una%20p%C3%A1gina%20para%20mi%20negocio." data-wa-en="https://wa.me/527447254322?text=Hello%20Netforge%20team%2C%20I%20saw%20your%20site%20and%20I%27d%20like%20a%20website%20for%20my%20business." target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:11px; padding:16px 26px; border-radius:999px; background:#F4F2ED; color:#0A0A0E; font-size:15px; font-weight:600; box-shadow:0 0 34px rgba(127,119,221,.35);">
+        <span style="width:8px; height:8px; border-radius:1px; background:#1D9E75;"></span>
+        <span data-lang="es">Escríbeme por WhatsApp</span><span data-lang="en" style="display:none;">Message me on WhatsApp</span>
+      </a>
+      <a href="#trabajo" style="display:inline-flex; align-items:center; padding:16px 26px; border-radius:999px; border:1px solid rgba(246,244,239,.28); color:#F6F4EF; font-size:15px; font-weight:600;"><span data-lang="es">Ver trabajo</span><span data-lang="en" style="display:none;">See the work</span></a>
+    </div>
+
+    <div style="display:flex; align-items:center; gap:10px; margin-top:clamp(44px,8vw,86px); font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.2em; color:#A9A49B;">
+      <span aria-hidden="true" style="display:inline-block; width:7px; height:7px; border-radius:1px; background:#7F77DD; animation:pxHint 2.2s ease-in-out infinite;"></span>
+      <span data-lang="es">BAJA</span><span data-lang="en" style="display:none;">SCROLL</span>
+    </div>
     </div>
   </section>
 
-  <svg class="divider" viewBox="0 0 1200 230" preserveAspectRatio="none" role="presentation" aria-hidden="true" style="margin-top: 26px;">
-    <defs>
-      <g id="sprig">
-        <path d="M0 0L0 -150" stroke="#9E9820" stroke-width="5" fill="none"></path>
-        <path d="M0 0C-52 -30 -52 -92 0 -132C52 -92 52 -30 0 0Z" transform="translate(0 -150) scale(0.3)" fill="#9E9820"></path>
-        <path d="M0 0C-52 -30 -52 -92 0 -132C52 -92 52 -30 0 0Z" transform="translate(0 -118) rotate(52) scale(0.26)" fill="#9E9820"></path>
-        <path d="M0 0C-52 -30 -52 -92 0 -132C52 -92 52 -30 0 0Z" transform="translate(0 -118) rotate(-52) scale(0.26)" fill="#9E9820"></path>
-        <path d="M0 0C-52 -30 -52 -92 0 -132C52 -92 52 -30 0 0Z" transform="translate(0 -84) rotate(58) scale(0.28)" fill="#9E9820"></path>
-        <path d="M0 0C-52 -30 -52 -92 0 -132C52 -92 52 -30 0 0Z" transform="translate(0 -84) rotate(-58) scale(0.28)" fill="#9E9820"></path>
-        <path d="M0 0C-52 -30 -52 -92 0 -132C52 -92 52 -30 0 0Z" transform="translate(0 -48) rotate(64) scale(0.3)" fill="#9E9820"></path>
-        <path d="M0 0C-52 -30 -52 -92 0 -132C52 -92 52 -30 0 0Z" transform="translate(0 -48) rotate(-64) scale(0.3)" fill="#9E9820"></path>
-      </g>
-      <g id="flor">
-        <path d="M0 0L0 -100" stroke="#9E9820" stroke-width="5" fill="none"></path>
-        <circle cx="0" cy="-118" r="20" fill="#DC4F7C"></circle>
-        <circle cx="-20" cy="-138" r="20" fill="#DC4F7C"></circle>
-        <circle cx="20" cy="-138" r="20" fill="#DC4F7C"></circle>
-        <circle cx="-20" cy="-98" r="20" fill="#DC4F7C"></circle>
-        <circle cx="20" cy="-98" r="20" fill="#DC4F7C"></circle>
-        <circle cx="0" cy="-118" r="13" fill="#FCE9AB"></circle>
-      </g>
-    </defs>
-    <path d="M0 0C-52 -30 -52 -92 0 -132C52 -92 52 -30 0 0Z" transform="translate(60 230) rotate(-13) scale(1.1)" fill="#DC4F7C"></path>
-    <path d="M0 0C-52 -30 -52 -92 0 -132C52 -92 52 -30 0 0Z" transform="translate(190 230) rotate(11) scale(0.82)" fill="#FC8A2D"></path>
-    <use href="#sprig" transform="translate(128 230) scale(1.12)"></use>
-    <use href="#flor" transform="translate(255 230) scale(0.85)"></use>
-    <path d="M0 0C-52 -30 -52 -92 0 -132C52 -92 52 -30 0 0Z" transform="translate(330 230) rotate(-7) scale(1.18)" fill="#C42B34"></path>
-    <use href="#sprig" transform="translate(412 230) rotate(6) scale(0.95)"></use>
-    <path d="M0 0C-52 -30 -52 -92 0 -132C52 -92 52 -30 0 0Z" transform="translate(480 230) rotate(15) scale(0.8)" fill="#DC4F7C"></path>
-    <use href="#flor" transform="translate(545 230) rotate(-6) scale(0.72)"></use>
-    <path d="M0 0C-52 -30 -52 -92 0 -132C52 -92 52 -30 0 0Z" transform="translate(610 230) rotate(-6) scale(0.98)" fill="#FC8A2D"></path>
-    <use href="#sprig" transform="translate(690 230) rotate(-7) scale(1.24)"></use>
-    <path d="M0 0C-52 -30 -52 -92 0 -132C52 -92 52 -30 0 0Z" transform="translate(760 230) rotate(12) scale(0.88)" fill="#C42B34"></path>
-    <use href="#flor" transform="translate(830 230) rotate(7) scale(0.8)"></use>
-    <path d="M0 0C-52 -30 -52 -92 0 -132C52 -92 52 -30 0 0Z" transform="translate(890 230) rotate(-15) scale(1.1)" fill="#DC4F7C"></path>
-    <use href="#sprig" transform="translate(955 230) scale(1.05)"></use>
-    <path d="M0 0C-52 -30 -52 -92 0 -132C52 -92 52 -30 0 0Z" transform="translate(1030 230) rotate(9) scale(0.92)" fill="#FC8A2D"></path>
-    <use href="#flor" transform="translate(1095 230) rotate(-8) scale(0.75)"></use>
-    <path d="M0 0C-52 -30 -52 -92 0 -132C52 -92 52 -30 0 0Z" transform="translate(1150 230) rotate(-11) scale(1.02)" fill="#DC4F7C"></path>
-    <use href="#sprig" transform="translate(1190 230) rotate(8) scale(1.1)"></use>
-  </svg>
-
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track">
-      <span class="ticker-run"><span>Fresa</span><span>◦</span><span>Kiwi</span><span>◦</span><span>Mango</span><span>◦</span><span>Durazno</span><span>◦</span><span>Blueberry</span><span>◦</span><span>Zarzamora</span><span>◦</span><span>Uva verde</span><span>◦</span><span>Frambuesa</span><span>◦</span></span>
-      <span class="ticker-run"><span>Fresa</span><span>◦</span><span>Kiwi</span><span>◦</span><span>Mango</span><span>◦</span><span>Durazno</span><span>◦</span><span>Blueberry</span><span>◦</span><span>Zarzamora</span><span>◦</span><span>Uva verde</span><span>◦</span><span>Frambuesa</span><span>◦</span></span>
+  <section id="trabajo" style="padding:clamp(72px,12vw,140px) clamp(20px,6vw,72px); max-width:1240px; margin:0 auto; box-sizing:border-box; border-top:1px solid #E4E1DA;">
+    <div data-reveal="" style="display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:16px; margin-bottom:clamp(34px,6vw,58px); opacity:0;">
+      <h2 style="margin:0; font-size:clamp(32px,6vw,60px); letter-spacing:-.035em; font-weight:800;"><span data-lang="es">Trabajo</span><span data-lang="en" style="display:none;">Work</span></h2>
+      <p style="margin:0; max-width:34ch; font-size:15px; line-height:1.55; color:#8E8B84;"><span data-lang="es">Negocios reales, sitios en línea. Cada caso dice qué problema resolvimos.</span><span data-lang="en" style="display:none;">Real businesses, live sites. Each case says which problem we solved.</span></p>
     </div>
-  </div>
 
-  <section id="arma" class="builder">
-    <h2 class="h-section">Arma tu tarta</h2>
-    <p class="intro">Base de masa de galleta horneada + crema pastelera + brillo de fruta. Tú eliges el tamaño y cuatro porciones de fruta: puedes mezclar o repetir la misma para que sea toda de mango, toda de fresa, lo que se te antoje.</p>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:clamp(18px,3vw,30px);">
+      <article data-reveal="" style="opacity:0;">
+        <div class="px-shot" style="position:relative; aspect-ratio:4/3; border-radius:14px; overflow:hidden; border:1px solid #E4E1DA; background:#17171A;">
+          <div class="px-ph"><em></em><b>DULCE AMOR</b><s data-lang="es">CAPTURA PENDIENTE</s><s data-lang="en" style="display:none;">SCREENSHOT PENDING</s></div>
+          <img src="assets/dulce-amor.png" alt="Sitio de Dulce Amor — coffee &amp; waffles" loading="lazy" decoding="async" onerror="this.style.display='none'" style="width:100%; height:100%; object-fit:cover; object-position:top center; display:block;" />
+        </div>
+        <div style="display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-top:18px;">
+          <h3 style="margin:0; font-size:20px; font-weight:700; letter-spacing:-.02em;">Dulce Amor</h3>
+          <span style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; color:#7F77DD;"><span data-lang="es">SITIO + MENÚ</span><span data-lang="en" style="display:none;">SITE + MENU</span></span>
+        </div>
+        <p style="margin:8px 0 0; font-size:15px; line-height:1.55; color:#4A4844;"><span data-lang="es">Una cafetería con identidad fuerte que en internet no existía. Ahora el menú, la galería y el WhatsApp viven en una sola página, en español e inglés.</span><span data-lang="en" style="display:none;">A café with a strong identity that simply wasn't online. Now the menu, the gallery and WhatsApp all live on one page, in Spanish and English.</span></p>
+      </article>
 
-    <div class="builder-grid">
-      <div style="display: flex; flex-direction: column; gap: 30px;">
+      <article data-reveal="" style="opacity:0;">
+        <a class="px-live px-shot" href="https://tartas-la-madresota.vercel.app/" target="_blank" rel="noopener" style="position:relative; display:block; aspect-ratio:4/3; border-radius:14px; overflow:hidden; border:1px solid #E4E1DA; background:#FBEFCF;">
+          <div class="px-ph"><em></em><b>TARTAS LA MADRESOTA</b><s data-lang="es">CAPTURA PENDIENTE</s><s data-lang="en" style="display:none;">SCREENSHOT PENDING</s></div>
+          <img src="assets/tartas-la-madresota.png" alt="Sitio de Tartas La Madresota" loading="lazy" decoding="async" onerror="this.style.display='none'" style="width:100%; height:100%; object-fit:cover; object-position:top center; display:block;" />
+          <span style="position:absolute; left:14px; bottom:14px; z-index:2; display:inline-flex; align-items:center; gap:8px; padding:9px 14px; border-radius:999px; background:#17171A; color:#F4F2ED; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.16em;"><span style="width:6px; height:6px; border-radius:1px; background:#1D9E75;"></span><span data-lang="es">VER SITIO EN VIVO ↗</span><span data-lang="en" style="display:none;">OPEN LIVE SITE ↗</span></span>
+        </a>
+        <div style="display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-top:18px;">
+          <h3 style="margin:0; font-size:20px; font-weight:700; letter-spacing:-.02em;">Tartas La Madresota</h3>
+          <span style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; color:#7F77DD;"><span data-lang="es">CATÁLOGO Y PEDIDOS</span><span data-lang="en" style="display:none;">CATALOG &amp; ORDERS</span></span>
+        </div>
+        <p style="margin:8px 0 0; font-size:15px; line-height:1.55; color:#4A4844;"><span data-lang="es">Vendían por mensaje y las fotos se perdían en el chat. Ahora el catálogo completo se ve de un vistazo y el pedido llega listo por WhatsApp.</span><span data-lang="en" style="display:none;">They sold over chat and the photos got buried in it. Now the whole catalog is visible at a glance and orders arrive ready on WhatsApp.</span></p>
+      </article>
+
+      <article data-reveal="" style="display:flex; flex-direction:column; justify-content:center; gap:12px; min-height:200px; padding:clamp(22px,3vw,30px); border:1px dashed #D9D5CC; border-radius:14px; opacity:0;">
+        <span style="width:9px; height:9px; border-radius:2px; background:#7F77DD;"></span>
+        <h3 style="margin:0; font-size:19px; font-weight:700; letter-spacing:-.02em;"><span data-lang="es">El siguiente puede ser el tuyo</span><span data-lang="en" style="display:none;">The next one could be yours</span></h3>
+        <p style="margin:0; font-size:15px; line-height:1.55; color:#8E8B84;"><span data-lang="es">Cuéntame de tu negocio y lo agrego aquí.</span><span data-lang="en" style="display:none;">Tell me about your business and it lands here.</span></p>
+      </article>
+    </div>
+
+    <div data-reveal="" style="display:flex; flex-wrap:wrap; align-items:center; gap:16px; margin-top:clamp(38px,6vw,60px); padding-top:clamp(28px,4vw,38px); border-top:1px solid #E4E1DA; opacity:0;">
+      <p style="margin:0; font-size:17px; font-weight:600;"><span data-lang="es">¿Quieres ver cómo se vería el tuyo?</span><span data-lang="en" style="display:none;">Want to see how yours would look?</span></p>
+      <a href="https://wa.me/527447254322?text=Hola%2C%20equipo%20Netforge.%20Vi%20su%20portafolio%20y%20quiero%20algo%20as%C3%AD%20para%20mi%20negocio." data-wa-es="https://wa.me/527447254322?text=Hola%2C%20equipo%20Netforge.%20Vi%20su%20portafolio%20y%20quiero%20algo%20as%C3%AD%20para%20mi%20negocio." data-wa-en="https://wa.me/527447254322?text=Hello%20Netforge%20team%2C%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20something%20like%20that%20for%20my%20business." target="_blank" rel="noopener" style="font-size:15px; font-weight:600; border-bottom:2px solid #7F77DD; color:#17171A; padding-bottom:2px;"><span data-lang="es">Mándame un mensaje →</span><span data-lang="en" style="display:none;">Send me a message →</span></a>
+    </div>
+  </section>
+
+  <section id="paquetes" style="padding:clamp(72px,12vw,140px) clamp(20px,6vw,72px); max-width:1240px; margin:0 auto; box-sizing:border-box; border-top:1px solid #E4E1DA;">
+    <div data-reveal="" style="display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:16px; margin-bottom:clamp(34px,6vw,58px); opacity:0;">
+      <h2 style="margin:0; font-size:clamp(32px,6vw,60px); letter-spacing:-.035em; font-weight:800;"><span data-lang="es">Paquetes</span><span data-lang="en" style="display:none;">Packages</span></h2>
+      <p style="margin:0; max-width:36ch; font-size:15px; line-height:1.55; color:#8E8B84;"><span data-lang="es">Precios claros y lo que no incluye, dicho desde aquí. Sin sorpresas después.</span><span data-lang="en" style="display:none;">Clear prices, and what's not included stated up front. No surprises later.</span></p>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:clamp(16px,2.4vw,24px);">
+      <div data-reveal="" style="display:flex; flex-direction:column; gap:20px; padding:clamp(24px,3.4vw,34px); border:1px solid #E4E1DA; border-radius:18px; background:#FFFFFF; opacity:0;">
         <div>
-          <p class="step-label">1 · Tamaño</p>
-          <div class="pill-row" id="sizeRow"></div>
+          <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.18em; color:#7F77DD;">01</div>
+          <h3 style="margin:10px 0 6px; font-size:26px; font-weight:700; letter-spacing:-.03em;"><span data-lang="es">Esencial</span><span data-lang="en" style="display:none;">Essential</span></h3>
+          <p style="margin:0; font-size:14px; line-height:1.5; color:#8E8B84;"><span data-lang="es">Para un negocio que aún no existe en internet.</span><span data-lang="en" style="display:none;">For a business that isn't online yet.</span></p>
         </div>
         <div>
-          <p class="step-label">2 · Fruta <span>— <span id="pickedCount">0</span> de <span id="maxCount">2</span> porciones</span></p>
-          <p class="step-help" id="stepHelp">Toca una fruta para agregar porción. Puedes repetirla hasta llenar las dos.</p>
-          <div class="pill-row" id="fruitRow"></div>
+          <div style="display:inline-flex; align-items:center; gap:8px; margin-bottom:11px; padding:5px 11px; border-radius:999px; background:rgba(29,158,117,.12); font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.16em; color:#0E6B4E;"><span style="width:6px; height:6px; border-radius:1px; background:#1D9E75;"></span><span data-lang="es">PROMOCIÓN DE APERTURA</span><span data-lang="en" style="display:none;">OPENING OFFER</span></div>
+          <div style="display:flex; align-items:baseline; flex-wrap:wrap; gap:11px;">
+            <span style="font-size:30px; font-weight:800; letter-spacing:-.03em;">$2,000 <span style="font-size:13px; font-weight:500; color:#8E8B84;">MXN</span></span>
+            <span style="font-size:17px; font-weight:600; color:#8E8B84; text-decoration:line-through; text-decoration-thickness:1.5px;">$4,900</span>
+          </div>
+          <div style="margin-top:9px; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.12em; color:#8E8B84;"><a href="terminos.html" style="color:#8E8B84;"><span data-lang="es">VIGENTE HASTA EL 31 DIC 2026 · VER CONDICIONES</span><span data-lang="en" style="display:none;">VALID THROUGH DEC 31, 2026 · SEE TERMS</span></a></div>
         </div>
+        <ul style="margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:9px; font-size:15px; line-height:1.45; color:#4A4844;">
+          <li style="display:flex; gap:10px;"><span style="flex:none; width:7px; height:7px; margin-top:7px; border-radius:1px; background:#1D9E75;"></span><span data-lang="es">Una página con todo lo importante</span><span data-lang="en" style="display:none;">One page with everything that matters</span></li>
+          <li style="display:flex; gap:10px;"><span style="flex:none; width:7px; height:7px; margin-top:7px; border-radius:1px; background:#1D9E75;"></span><span data-lang="es">Botón de WhatsApp y ubicación</span><span data-lang="en" style="display:none;">WhatsApp button and location</span></li>
+          <li style="display:flex; gap:10px;"><span style="flex:none; width:7px; height:7px; margin-top:7px; border-radius:1px; background:#1D9E75;"></span><span data-lang="es">Se ve bien en celular</span><span data-lang="en" style="display:none;">Looks right on a phone</span></li>
+        </ul>
+        <div style="padding:14px 0 0; border-top:1px dashed #E0DCD3; font-size:13px; line-height:1.5; color:#8E8B84;"><strong style="font-weight:600; color:#4A4844;"><span data-lang="es">No incluye:</span><span data-lang="en" style="display:none;">Not included:</span></strong> <span data-lang="es">dominio, hosting, fotos ni redacción de textos.</span><span data-lang="en" style="display:none;">domain, hosting, photography or copywriting.</span></div>
+        <a href="https://wa.me/527447254322?text=Hola%2C%20equipo%20Netforge.%20Me%20interesa%20el%20paquete%20Esencial%20con%20la%20promoci%C3%B3n%20de%20apertura." data-wa-es="https://wa.me/527447254322?text=Hola%2C%20equipo%20Netforge.%20Me%20interesa%20el%20paquete%20Esencial%20con%20la%20promoci%C3%B3n%20de%20apertura." data-wa-en="https://wa.me/527447254322?text=Hello%20Netforge%20team%2C%20I%27m%20interested%20in%20the%20Essential%20package%20with%20the%20opening%20offer." target="_blank" rel="noopener" style="margin-top:auto; display:flex; align-items:center; justify-content:center; gap:9px; padding:14px; border-radius:999px; border:1px solid #17171A; color:#17171A; font-size:14px; font-weight:600;"><span data-lang="es">Preguntar por este</span><span data-lang="en" style="display:none;">Ask about this one</span></a>
       </div>
 
-      <div class="preview-card">
-        <p class="step-label">3 · Tu tarta</p>
-        <img class="round-photo" id="previewImg" src="img/caja.jpg" width="1000" height="1000" alt="Vista previa de tu tarta">
-        <h3 id="buildName"></h3>
-        <div class="chip-row" id="pickedChips"></div>
-        <div class="price-row">
-          <span class="price" id="buildPrice"></span>
-          <button type="button" class="btn-add" id="addBtn">Agregar otra</button>
+      <div data-reveal="" style="display:flex; flex-direction:column; gap:20px; padding:clamp(24px,3.4vw,34px); border:1px solid #17171A; border-radius:18px; background:#17171A; color:#F4F2ED; opacity:0;">
+        <div>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.18em; color:#9A93F0;">02</div>
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.16em; padding:5px 10px; border-radius:999px; background:rgba(244,242,237,.1); color:#F4F2ED;"><span data-lang="es">EL MÁS PEDIDO</span><span data-lang="en" style="display:none;">MOST CHOSEN</span></div>
+          </div>
+          <h3 style="margin:10px 0 6px; font-size:26px; font-weight:700; letter-spacing:-.03em;"><span data-lang="es">Completo</span><span data-lang="en" style="display:none;">Complete</span></h3>
+          <p style="margin:0; font-size:14px; line-height:1.5; color:#A8A49C;"><span data-lang="es">Para quien ya vende y quiere verse en serio.</span><span data-lang="en" style="display:none;">For a business that sells and wants to look the part.</span></p>
         </div>
-        <p class="hint" id="buildHint"></p>
-
-        <div class="order" id="orderBox" hidden>
-          <p class="step-label">Tu pedido — <span id="orderCount">0</span></p>
-          <ul class="order-list" id="orderList"></ul>
+        <div>
+          <div style="display:inline-flex; align-items:center; gap:8px; margin-bottom:11px; padding:5px 11px; border-radius:999px; background:rgba(29,158,117,.18); font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.16em; color:#6FD3AC;"><span style="width:6px; height:6px; border-radius:1px; background:#1D9E75;"></span><span data-lang="es">PROMOCIÓN DE APERTURA</span><span data-lang="en" style="display:none;">OPENING OFFER</span></div>
+          <div style="display:flex; align-items:baseline; flex-wrap:wrap; gap:11px;">
+            <span style="font-size:30px; font-weight:800; letter-spacing:-.03em;">$2,000 <span style="font-size:13px; font-weight:500; color:#A8A49C;">MXN</span></span>
+            <span style="font-size:17px; font-weight:600; color:#A8A49C; text-decoration:line-through; text-decoration-thickness:1.5px;">$9,800</span>
+          </div>
+          <div style="margin-top:9px; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.12em; color:#A8A49C;"><a href="terminos.html" style="color:#A8A49C;"><span data-lang="es">VIGENTE HASTA EL 31 DIC 2026 · VER CONDICIONES</span><span data-lang="en" style="display:none;">VALID THROUGH DEC 31, 2026 · SEE TERMS</span></a></div>
         </div>
+        <ul style="margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:9px; font-size:15px; line-height:1.45; color:#E6E3DC;">
+          <li style="display:flex; gap:10px;"><span style="flex:none; width:7px; height:7px; margin-top:7px; border-radius:1px; background:#1D9E75;"></span><span data-lang="es">Hasta 6 secciones o páginas</span><span data-lang="en" style="display:none;">Up to 6 sections or pages</span></li>
+          <li style="display:flex; gap:10px;"><span style="flex:none; width:7px; height:7px; margin-top:7px; border-radius:1px; background:#1D9E75;"></span><span data-lang="es">Galería, menú o catálogo</span><span data-lang="en" style="display:none;">Gallery, menu or catalog</span></li>
+          <li style="display:flex; gap:10px;"><span style="flex:none; width:7px; height:7px; margin-top:7px; border-radius:1px; background:#1D9E75;"></span><span data-lang="es">Aparecer en Google en tu zona</span><span data-lang="en" style="display:none;">Show up on Google in your area</span></li>
+          <li style="display:flex; gap:10px;"><span style="flex:none; width:7px; height:7px; margin-top:7px; border-radius:1px; background:#1D9E75;"></span><span data-lang="es">Un mes de cambios sin costo</span><span data-lang="en" style="display:none;">One month of free changes</span></li>
+        </ul>
+        <div style="padding:14px 0 0; border-top:1px dashed rgba(244,242,237,.22); font-size:13px; line-height:1.5; color:#A8A49C;"><strong style="font-weight:600; color:#E6E3DC;"><span data-lang="es">No incluye:</span><span data-lang="en" style="display:none;">Not included:</span></strong> <span data-lang="es">dominio ni hosting (~$1,200 MXN al año, se contratan a tu nombre).</span><span data-lang="en" style="display:none;">domain or hosting (~$1,200 MXN/year, registered in your name).</span></div>
+        <a href="https://wa.me/527447254322?text=Hola%2C%20equipo%20Netforge.%20Me%20interesa%20el%20paquete%20Completo%20con%20la%20promoci%C3%B3n%20de%20apertura." data-wa-es="https://wa.me/527447254322?text=Hola%2C%20equipo%20Netforge.%20Me%20interesa%20el%20paquete%20Completo%20con%20la%20promoci%C3%B3n%20de%20apertura." data-wa-en="https://wa.me/527447254322?text=Hello%20Netforge%20team%2C%20I%27m%20interested%20in%20the%20Complete%20package%20with%20the%20opening%20offer." target="_blank" rel="noopener" style="margin-top:auto; display:flex; align-items:center; justify-content:center; gap:9px; padding:14px; border-radius:999px; background:#F4F2ED; color:#17171A; font-size:14px; font-weight:600;"><span style="width:8px; height:8px; border-radius:1px; background:#1D9E75;"></span><span data-lang="es">Preguntar por este</span><span data-lang="en" style="display:none;">Ask about this one</span></a>
+      </div>
 
-        <a class="btn btn--block" id="buildWa" href="#" target="_blank" rel="noopener">Pedir esta</a>
+      <div data-reveal="" style="display:flex; flex-direction:column; gap:20px; padding:clamp(24px,3.4vw,34px); border:1px solid #E4E1DA; border-radius:18px; background:#FFFFFF; opacity:0;">
+        <div>
+          <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.18em; color:#7F77DD;">03</div>
+          <h3 style="margin:10px 0 6px; font-size:26px; font-weight:700; letter-spacing:-.03em;"><span data-lang="es">A la medida</span><span data-lang="en" style="display:none;">Custom</span></h3>
+          <p style="margin:0; font-size:14px; line-height:1.5; color:#8E8B84;"><span data-lang="es">Cuando lo que necesitas no cabe en un paquete.</span><span data-lang="en" style="display:none;">When what you need doesn't fit a package.</span></p>
+        </div>
+        <div style="font-size:30px; font-weight:800; letter-spacing:-.03em;"><span data-lang="es">Cotización</span><span data-lang="en" style="display:none;">On request</span></div>
+        <ul style="margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:9px; font-size:15px; line-height:1.45; color:#4A4844;">
+          <li style="display:flex; gap:10px;"><span style="flex:none; width:7px; height:7px; margin-top:7px; border-radius:1px; background:#1D9E75;"></span><span data-lang="es">Tienda en línea o reservas</span><span data-lang="en" style="display:none;">Online store or bookings</span></li>
+          <li style="display:flex; gap:10px;"><span style="flex:none; width:7px; height:7px; margin-top:7px; border-radius:1px; background:#1D9E75;"></span><span data-lang="es">Español e inglés</span><span data-lang="en" style="display:none;">Spanish and English</span></li>
+          <li style="display:flex; gap:10px;"><span style="flex:none; width:7px; height:7px; margin-top:7px; border-radius:1px; background:#1D9E75;"></span><span data-lang="es">Animación e identidad a tu marca</span><span data-lang="en" style="display:none;">Animation and identity for your brand</span></li>
+        </ul>
+        <div style="padding:14px 0 0; border-top:1px dashed #E0DCD3; font-size:13px; line-height:1.5; color:#8E8B84;"><strong style="font-weight:600; color:#4A4844;"><span data-lang="es">No incluye:</span><span data-lang="en" style="display:none;">Not included:</span></strong> <span data-lang="es">dominio, hosting ni pasarelas de pago de terceros.</span><span data-lang="en" style="display:none;">domain, hosting or third-party payment gateways.</span></div>
+        <a href="https://wa.me/527447254322?text=Hola%2C%20equipo%20Netforge.%20Quiero%20cotizar%20un%20proyecto%20a%20la%20medida." data-wa-es="https://wa.me/527447254322?text=Hola%2C%20equipo%20Netforge.%20Quiero%20cotizar%20un%20proyecto%20a%20la%20medida." data-wa-en="https://wa.me/527447254322?text=Hello%20Netforge%20team%2C%20I%27d%20like%20a%20quote%20for%20a%20custom%20project." target="_blank" rel="noopener" style="margin-top:auto; display:flex; align-items:center; justify-content:center; gap:9px; padding:14px; border-radius:999px; border:1px solid #17171A; color:#17171A; font-size:14px; font-weight:600;"><span data-lang="es">Contar mi caso</span><span data-lang="en" style="display:none;">Tell me your case</span></a>
       </div>
     </div>
   </section>
 
-  <section id="menu" class="menu">
-    <p class="eyebrow">O escoge una de siempre</p>
-    <h2 class="h-section">Nuestras favoritas</h2>
-    <div class="menu-grid" id="menuGrid"></div>
-  </section>
-
-  <section id="como-pedir" class="how">
-    <h2 class="h-section">Cómo pedir</h2>
-    <div class="how-grid">
-      <div>
-        <p class="how-num">01</p>
-        <h3>Arma o elige tu tarta</h3>
-        <p>Individual, barra, mediana de 25 cm o grande de 30 cm.</p>
+  <section id="proceso" style="padding:clamp(72px,12vw,140px) clamp(20px,6vw,72px); max-width:1240px; margin:0 auto; box-sizing:border-box; border-top:1px solid #E4E1DA;">
+    <div data-reveal="" style="margin-bottom:clamp(34px,6vw,58px); opacity:0;">
+      <h2 style="margin:0 0 12px; font-size:clamp(32px,6vw,60px); letter-spacing:-.035em; font-weight:800;"><span data-lang="es">Cómo trabajamos</span><span data-lang="en" style="display:none;">How it works</span></h2>
+      <p style="margin:0; max-width:44ch; font-size:15px; line-height:1.55; color:#8E8B84;"><span data-lang="es">Nunca has contratado esto y está bien. Son cuatro pasos y tú decides en cada uno.</span><span data-lang="en" style="display:none;">You've never hired this before, and that's fine. Four steps, and you decide at each one.</span></p>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:clamp(20px,3vw,34px);">
+      <div data-reveal="" style="opacity:0;">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;"><span style="width:10px; height:10px; border-radius:2px; background:#7F77DD;"></span><span style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.18em; color:#8E8B84;"><span data-lang="es">DÍA 1 · 20 MIN</span><span data-lang="en" style="display:none;">DAY 1 · 20 MIN</span></span></div>
+        <h3 style="margin:0 0 8px; font-size:19px; font-weight:700; letter-spacing:-.02em;"><span data-lang="es">Hablamos</span><span data-lang="en" style="display:none;">We talk</span></h3>
+        <p style="margin:0; font-size:15px; line-height:1.55; color:#4A4844;"><span data-lang="es">Me escribes por WhatsApp y me cuentas del negocio. Sin compromiso ni palabras raras.</span><span data-lang="en" style="display:none;">You message me on WhatsApp and tell me about the business. No commitment, no jargon.</span></p>
       </div>
-      <div>
-        <p class="how-num">02</p>
-        <h3>Manda el WhatsApp</h3>
-        <p>El mensaje va listo con tu tamaño y tus frutas. Un día antes, por favor.</p>
+      <div data-reveal="" style="opacity:0;">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;"><span style="width:10px; height:10px; border-radius:2px; background:#7F77DD;"></span><span style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.18em; color:#8E8B84;"><span data-lang="es">2 A 3 DÍAS</span><span data-lang="en" style="display:none;">2 TO 3 DAYS</span></span></div>
+        <h3 style="margin:0 0 8px; font-size:19px; font-weight:700; letter-spacing:-.02em;"><span data-lang="es">Te muestro una propuesta</span><span data-lang="en" style="display:none;">I show you a proposal</span></h3>
+        <p style="margin:0; font-size:15px; line-height:1.55; color:#4A4844;"><span data-lang="es">Ves tu página antes de pagar el total. Si no te late, la cambio.</span><span data-lang="en" style="display:none;">You see your page before paying in full. If you don't love it, I change it.</span></p>
       </div>
-      <div>
-        <p class="how-num">03</p>
-        <h3>Recoge o te la llevamos</h3>
-        <p>Entregas lunes y jueves en Coyoacán y alrededores.</p>
+      <div data-reveal="" style="opacity:0;">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;"><span style="width:10px; height:10px; border-radius:2px; background:#7F77DD;"></span><span style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.18em; color:#8E8B84;"><span data-lang="es">1 A 2 SEMANAS</span><span data-lang="en" style="display:none;">1 TO 2 WEEKS</span></span></div>
+        <h3 style="margin:0 0 8px; font-size:19px; font-weight:700; letter-spacing:-.02em;"><span data-lang="es">La construyo</span><span data-lang="en" style="display:none;">I build it</span></h3>
+        <p style="margin:0; font-size:15px; line-height:1.55; color:#4A4844;"><span data-lang="es">Te mando avances. Tú apruebas textos y fotos; yo me encargo de lo técnico.</span><span data-lang="en" style="display:none;">I send you progress. You approve copy and photos; I handle the technical side.</span></p>
+      </div>
+      <div data-reveal="" style="opacity:0;">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;"><span style="width:10px; height:10px; border-radius:2px; background:#1D9E75;"></span><span style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.18em; color:#8E8B84;"><span data-lang="es">MISMO DÍA</span><span data-lang="en" style="display:none;">SAME DAY</span></span></div>
+        <h3 style="margin:0 0 8px; font-size:19px; font-weight:700; letter-spacing:-.02em;"><span data-lang="es">Se publica</span><span data-lang="en" style="display:none;">It goes live</span></h3>
+        <p style="margin:0; font-size:15px; line-height:1.55; color:#4A4844;"><span data-lang="es">Queda en tu dominio, a tu nombre. Te explico cómo actualizarla tú mismo.</span><span data-lang="en" style="display:none;">It lives on your domain, in your name. I show you how to update it yourself.</span></p>
       </div>
     </div>
   </section>
 
-  <section id="galeria" class="gallery">
-    <h2>puro antojo</h2>
-    <div class="gallery-grid" id="galleryGrid"></div>
-  </section>
-
-  <section id="faq" class="faq">
-    <h2>Preguntas</h2>
-    <div id="faqList"></div>
-  </section>
-
-  <svg class="divider" viewBox="0 0 1200 210" preserveAspectRatio="none" role="presentation" aria-hidden="true">
-    <path d="M0 0C-52 -30 -52 -92 0 -132C52 -92 52 -30 0 0Z" transform="translate(70 210) rotate(-14) scale(1.05)" fill="#DC4F7C"></path>
-    <path d="M0 0C-52 -30 -52 -92 0 -132C52 -92 52 -30 0 0Z" transform="translate(210 210) rotate(10) scale(0.8)" fill="#FC8A2D"></path>
-    <use href="#sprig" transform="translate(140 210) scale(1.15)"></use>
-    <path d="M0 0C-52 -30 -52 -92 0 -132C52 -92 52 -30 0 0Z" transform="translate(320 210) rotate(-8) scale(1.15)" fill="#C42B34"></path>
-    <use href="#sprig" transform="translate(400 210) rotate(6) scale(0.95)"></use>
-    <path d="M0 0C-52 -30 -52 -92 0 -132C52 -92 52 -30 0 0Z" transform="translate(470 210) rotate(16) scale(0.78)" fill="#DC4F7C"></path>
-    <path d="M0 0C-52 -30 -52 -92 0 -132C52 -92 52 -30 0 0Z" transform="translate(580 210) rotate(-6) scale(0.95)" fill="#FC8A2D"></path>
-    <use href="#sprig" transform="translate(660 210) rotate(-7) scale(1.25)"></use>
-    <path d="M0 0C-52 -30 -52 -92 0 -132C52 -92 52 -30 0 0Z" transform="translate(740 210) rotate(12) scale(0.86)" fill="#C42B34"></path>
-    <path d="M0 0C-52 -30 -52 -92 0 -132C52 -92 52 -30 0 0Z" transform="translate(850 210) rotate(-16) scale(1.08)" fill="#DC4F7C"></path>
-    <use href="#sprig" transform="translate(920 210) scale(1.05)"></use>
-    <path d="M0 0C-52 -30 -52 -92 0 -132C52 -92 52 -30 0 0Z" transform="translate(1000 210) rotate(9) scale(0.9)" fill="#FC8A2D"></path>
-    <path d="M0 0C-52 -30 -52 -92 0 -132C52 -92 52 -30 0 0Z" transform="translate(1105 210) rotate(-11) scale(1.0)" fill="#DC4F7C"></path>
-    <use href="#sprig" transform="translate(1170 210) rotate(8) scale(1.1)"></use>
-  </svg>
-
-  <footer class="footer">
-    <p class="brand">Tartas La Madresota</p>
-    <div class="footer-grid">
-      <div>
-        <h3>Contacto</h3>
-        <div class="links">
-          <a id="waFooter" href="#" target="_blank" rel="noopener">WhatsApp 55 7340 8147</a>
-          <a id="igFooter" href="https://www.instagram.com/tartas_la_madresota" target="_blank" rel="noopener">Instagram @tartas_la_madresota</a>
-        </div>
-      </div>
-      <div>
-        <h3>Pedidos</h3>
-        <p>Entregas lunes y jueves.<br>Aparta con un día de anticipación: domingo para el lunes, miércoles para el jueves.</p>
-      </div>
-      <div>
-        <h3>Zona</h3>
-        <p>Ciudad de México — Coyoacán y alrededores.</p>
+  <section id="contacto" style="padding:clamp(72px,12vw,150px) clamp(20px,6vw,72px) clamp(90px,12vw,140px); max-width:1240px; margin:0 auto; box-sizing:border-box; border-top:1px solid #E4E1DA;">
+    <div data-reveal="" style="opacity:0;">
+      <p style="margin:0 0 clamp(18px,3vw,26px); font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.2em; color:#8E8B84;"><span data-lang="es">DONDE ESTÉ TU NEGOCIO</span><span data-lang="en" style="display:none;">WHEREVER YOUR BUSINESS IS</span></p>
+      <h2 style="margin:0; font-size:clamp(34px,8vw,84px); line-height:1.02; letter-spacing:-.04em; font-weight:800; max-width:16ch; text-wrap:balance;"><span data-lang="es">Cuéntame de tu negocio y te digo qué haría.</span><span data-lang="en" style="display:none;">Tell me about your business and I'll tell you what I'd do.</span></h2>
+      <p style="margin:clamp(20px,3vw,28px) 0 0; max-width:44ch; font-size:17px; line-height:1.55; color:#4A4844;"><span data-lang="es">Respondo el mismo día. Estés donde estés en México, nos ponemos de acuerdo por videollamada.</span><span data-lang="en" style="display:none;">I reply the same day. Wherever you are in Mexico, we sort it out on a video call.</span></p>
+      <div style="display:flex; flex-wrap:wrap; gap:14px; margin-top:clamp(28px,4vw,40px);">
+        <a href="https://wa.me/527447254322?text=Hola%2C%20equipo%20Netforge.%20Quiero%20platicar%20sobre%20una%20p%C3%A1gina%20para%20mi%20negocio." data-wa-es="https://wa.me/527447254322?text=Hola%2C%20equipo%20Netforge.%20Quiero%20platicar%20sobre%20una%20p%C3%A1gina%20para%20mi%20negocio." data-wa-en="https://wa.me/527447254322?text=Hello%20Netforge%20team%2C%20I%27d%20like%20to%20talk%20about%20a%20website%20for%20my%20business." target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:11px; padding:17px 28px; border-radius:999px; background:#17171A; color:#F4F2ED; font-size:16px; font-weight:600;"><span style="width:8px; height:8px; border-radius:1px; background:#1D9E75;"></span><span data-lang="es">Escribir por WhatsApp</span><span data-lang="en" style="display:none;">Write on WhatsApp</span></a>
+        <a href="mailto:hola@netforge.mx" style="display:inline-flex; align-items:center; padding:17px 28px; border-radius:999px; border:1px solid #D9D5CC; color:#17171A; font-size:16px; font-weight:600;">hola@netforge.mx</a>
       </div>
     </div>
+  </section>
+
+  <footer style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; padding:26px clamp(20px,6vw,72px) 34px; max-width:1240px; margin:0 auto; box-sizing:border-box; border-top:1px solid #E4E1DA; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; color:#8E8B84;">
+    <span>NETFORGE · <span data-lang="es">FORJADO PÍXEL A PÍXEL</span><span data-lang="en" style="display:none;">FORGED PIXEL BY PIXEL</span></span>
+    <nav style="display:flex; flex-wrap:wrap; gap:clamp(14px,3vw,22px);">
+      <a href="privacidad.html" style="color:#8E8B84;"><span data-lang="es">AVISO DE PRIVACIDAD</span><span data-lang="en" style="display:none;">PRIVACY NOTICE</span></a>
+      <a href="terminos.html" style="color:#8E8B84;"><span data-lang="es">TÉRMINOS Y CONDICIONES</span><span data-lang="en" style="display:none;">TERMS &amp; CONDITIONS</span></a>
+    </nav>
+    <span>© 2026</span>
   </footer>
 
-  <div class="float-wrap">
-    <a class="btn float-wa" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Pedir por WhatsApp">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-1.4.1-3.5-1-5-2.6-1.4-1.5-2.5-3.5-2.4-4.8 0-.5.6-1.5 1.2-1.7.3-.1.7 0 .9.4l.8 1.5c.1.3.1.5-.1.8l-.4.5c-.1.2-.2.4 0 .7.3.5.8 1.1 1.3 1.5.4.4 1 .8 1.5 1 .3.2.5.1.7-.1l.5-.5c.2-.2.5-.3.8-.1l1.5.8c.4.2.5.6.4.9Z"></path></svg>
-      Pedir
-    </a>
-  </div>
+  <a id="px-float" href="https://wa.me/527447254322?text=Hola%2C%20equipo%20Netforge.%20Estoy%20en%20su%20sitio%20y%20me%20gustar%C3%ADa%20m%C3%A1s%20informaci%C3%B3n." data-wa-es="https://wa.me/527447254322?text=Hola%2C%20equipo%20Netforge.%20Estoy%20en%20su%20sitio%20y%20me%20gustar%C3%ADa%20m%C3%A1s%20informaci%C3%B3n." data-wa-en="https://wa.me/527447254322?text=Hello%20Netforge%20team%2C%20I%27m%20on%20your%20site%20and%20I%27d%20like%20more%20information." target="_blank" rel="noopener" style="position:fixed; right:clamp(16px,4vw,32px); bottom:clamp(16px,4vw,32px); z-index:70; display:inline-flex; align-items:center; gap:10px; padding:14px 20px; border-radius:999px; background:#17171A; color:#F4F2ED; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.16em; box-shadow:0 14px 34px rgba(23,23,26,.22); opacity:0; transform:translateY(14px);">
+    <span style="width:8px; height:8px; border-radius:1px; background:#1D9E75;"></span>
+    <span data-lang="es">ESCRÍBEME</span><span data-lang="en" style="display:none;">MESSAGE ME</span>
+  </a>
 
 </div>
 
-<script src="config.js"></script>
+<script src="assets/netforge-intro.js"></script>
 <script>
 (function () {
-  "use strict";
+  'use strict';
 
-  /* ====== Datos fáciles de actualizar ====== */
+  var root = document.getElementById('px-root');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var lang = 'es';
+  var swapTimers = [];
+  var sweepTimer = null, navRaf = null, headerDark = true;
+  var orb = null;
 
-  var WHATSAPP = "5215573408147";                                   // número del negocio
-  var INSTAGRAM = "https://www.instagram.com/tartas_la_madresota";   // perfil del negocio
-
-  var IMG = {
-    // tartas del menú
-    clasica:     "img/clasica.jpg",
-    frutosRojos: "img/frutos-rojos.jpg",
-    azulita:     "img/barras-arandano.jpg",
-    tropical:    "img/mango-durazno.jpg",
-    verdeRoja:   "img/uva-fresa.jpg",
-    moradota:    "img/moradota.jpg",
-    mitad:       "img/mitad.jpg",
-    duraznera:   "img/duraznera.jpg",
-    // tamaños y galería
-    barra:       "img/barras-kiwi.jpg",
-    bigTart:     "img/tarta-grande.jpg",
-    bigTop:      "img/grande-arriba.jpg",
-    boxRound:    "img/caja.jpg",
-    tray:        "img/tabla-seis.jpg",
-    hero:        "img/hero.jpg",
-    pedestal:    "img/g-pedestal.jpg",
-    mano:        "img/g-mano.jpg",
-    plato:       "img/g-plato.jpg",
-    copa:        "img/g-copa.jpg",
-    macro:       "img/g-macro.jpg",
-    tabla:       "img/g-tabla.jpg"
-  };
-
-  var FRUIT = {
-    fresa:     { label: "Fresa",     bg: "#C42B34", fg: "#FCE9AB" },
-    kiwi:      { label: "Kiwi",      bg: "#9E9820", fg: "#FCE9AB" },
-    arandano:  { label: "Blueberry", bg: "#6E3B6B", fg: "#FCE9AB" },
-    mango:     { label: "Mango",     bg: "#FCE9AB", fg: "#C42B34" },
-    durazno:   { label: "Durazno",   bg: "#FC8A2D", fg: "#FCE9AB" },
-    uva:       { label: "Uva verde", bg: "#C3BD52", fg: "#5E5A0F" },
-    zarzamora: { label: "Zarzamora", bg: "#8E2B54", fg: "#FCE9AB" },
-    frambuesa: { label: "Frambuesa", bg: "#F2799F", fg: "#8E2B54" }
-  };
-  var FRUIT_ORDER = ["fresa", "kiwi", "mango", "durazno", "arandano", "zarzamora", "uva", "frambuesa"];
-
-  // "label" es lo que se ve en el botón; "pedido" es como se escribe en el WhatsApp.
-  var SIZES = [
-    // "max" = cuántas porciones de fruta admite ese tamaño.
-    { id: "individual", label: "Individual",    pedido: "individual",       max: 2, price: "$50",     note: "Redonda, porción personal.",            img: IMG.moradota },
-    { id: "barra",      label: "Barra",         pedido: "barra",            max: 2, price: "$50",     note: "Rectangular, misma porción, alargada.", img: IMG.barra },
-    { id: "mediana",    label: "Mediana 25 cm", pedido: "mediana de 25 cm", max: 4, price: "Cotizar", note: "Redonda de 25 cm, para compartir.",     img: IMG.bigTart },
-    { id: "grande",     label: "Grande 30 cm",  pedido: "grande de 30 cm",  max: 4, price: "Cotizar", note: "Redonda de 30 cm, de 6 a 8 porciones.", img: IMG.bigTop }
-  ];
-
-  var TARTAS = [
-    { name: "La Clásica",    fruits: ["fresa", "kiwi"],                                price: "$50",     img: IMG.clasica,     pos: "50% 50%", note: "" },
-    { name: "Frutos Rojos",  fruits: ["zarzamora", "frambuesa", "kiwi"],               price: "$50",     img: IMG.frutosRojos, pos: "50% 50%", note: "" },
-    { name: "La Azulita",    fruits: ["fresa", "arandano"],                            price: "$50",     img: IMG.azulita,     pos: "38% 45%", note: "" },
-    { name: "La Tropical",   fruits: ["mango", "durazno", "fresa"],                    price: "2 × $60", img: IMG.tropical,    pos: "50% 55%", note: "La mini de 8 cm. Solo se vende en par, no por pieza.", pedido: "2 tartas La Tropical, las mini de 8 cm (el par)" },
-    { name: "Verde y Roja",  fruits: ["fresa", "uva"],                                 price: "$50",     img: IMG.verdeRoja,   pos: "45% 40%", note: "" },
-    { name: "La Moradota",   fruits: ["zarzamora", "arandano", "kiwi"],                price: "$50",     img: IMG.moradota,    pos: "50% 50%", note: "Toda de frutos azules, con su toque de kiwi." },
-    { name: "Mitad y Mitad", fruits: ["fresa", "zarzamora", "arandano"],               price: "$50",     img: IMG.mitad,       pos: "50% 45%", note: "Mitad fresa, mitad frutos azules." },
-    { name: "La Duraznera",  fruits: ["durazno", "fresa", "uva"],                      price: "$50",     img: IMG.duraznera,   pos: "50% 55%", note: "" },
-    { name: "La Madresota",  fruits: ["durazno", "kiwi", "fresa", "zarzamora", "uva"], price: "Cotizar", img: IMG.tabla,       pos: "50% 45%", note: "" }
-  ];
-
-  var GALLERY = [
-    { img: IMG.pedestal,  alt: "Tarta individual en pedestal de madera" },
-    { img: IMG.bigTop,    alt: "Tarta grande de fruta natural" },
-    { img: IMG.tabla,     alt: "Dos tartas individuales en tabla de madera" },
-    { img: IMG.tropical,  alt: "Tarta individual de mango y durazno" },
-    { img: IMG.macro,     alt: "Acercamiento de zarzamora, blueberry y kiwi" },
-    { img: IMG.tray,      alt: "Charola de tartas individuales" },
-    { img: IMG.copa,      alt: "Tarta individual servida en copa de madera" },
-    { img: IMG.bigTart,   alt: "Tarta grande lista para entregar" },
-    { img: IMG.plato,     alt: "Tarta de durazno y tarta de frutos azules en plato" },
-    { img: IMG.boxRound,  alt: "Tarta individual en caja para llevar" },
-    { img: IMG.mano,      alt: "Tarta recién servida" },
-    { img: IMG.barra,     alt: "Barras individuales de fruta" }
-  ];
-
-  var FAQS = [
-    { q: "¿Con cuánta anticipación debo pedir?", a: "Un día antes: domingo para las entregas del lunes, miércoles para las del jueves. Para la tarta grande, dos días es lo ideal." },
-    { q: "¿A qué zonas entregan?", a: "Entregamos en la Ciudad de México: Coyoacán y colonias cercanas. Si estás más lejos, escríbenos y lo vemos." },
-    { q: "¿Puedo pedir cualquier combinación de fruta?", a: "Sí, hasta cuatro frutas por tarta. Armamos tu combinación con lo que haya fresco ese día." },
-    { q: "¿Cuánto duran y cómo las guardo?", a: "Se disfrutan mejor el mismo día: duran unas 12 horas. Consérvalas en refrigeración y tapadas hasta el momento de servir, sin congelar." },
-    { q: "¿Para cuántas personas es la tarta grande?", a: "De 6 a 8 porciones, según cómo la partas. Perfecta para cumpleaños o reunión familiar." },
-    { q: "¿Cómo puedo pagar?", a: "Efectivo al entregar o transferencia. Para pedidos grandes te pedimos un anticipo." }
-  ];
-
-  // Nombres para combinaciones conocidas. La llave va con las frutas en orden alfabético.
-  var NAMES = {
-    "fresa+kiwi": "La Clásica",
-    "arandano+fresa": "La Azulita",
-    "fresa+uva": "Verde y Roja",
-    "frambuesa+zarzamora": "Frutos Rojos",
-    "durazno+mango": "La Tropical"
-  };
-
-  /* ====== Utilidades ====== */
-
-  function wa(msg) {
-    return "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
+  // El backdrop-filter recompone un desenfoque de todo lo que hay detrás del
+  // header en cada cuadro de scroll. En celular cuesta caro y casi no se nota,
+  // así que ahí se cambia por un fondo más opaco.
+  var noBlur = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+  if (noBlur) {
+    var hdr = document.getElementById('px-header');
+    if (hdr) { hdr.style.backdropFilter = 'none'; hdr.style.webkitBackdropFilter = 'none'; }
   }
 
-  // "Cotizar" es el valor en los datos; "A cotizar" es como se muestra.
-  // Pasa por aquí tanto el armador como las tarjetas del menú.
-  function priceLabel(price) {
-    return price === "Cotizar" ? "A cotizar" : price;
-  }
-
-  function el(tag, className, text) {
-    var n = document.createElement(tag);
-    if (className) n.className = className;
-    if (text != null) n.textContent = text;
-    return n;
-  }
-
-  function chip(fruitId, label, onClick) {
-    var f = FRUIT[fruitId];
-    var n = el(onClick ? "button" : "span", "chip", label);
-    n.style.setProperty("--chip-bg", f.bg);
-    n.style.setProperty("--chip-fg", f.fg);
-    if (onClick) {
-      n.type = "button";
-      n.title = "Quitar una porción";
-      n.addEventListener("click", onClick);
+  /* ---------- idioma ---------------------------------------------- */
+  function paintHeader() {
+    var d = headerDark !== false;
+    var h = document.getElementById('px-header');
+    if (h) {
+      h.style.background = d
+        ? (noBlur ? 'rgba(10,10,14,0.66)' : 'rgba(10,10,14,0.34)')
+        : (noBlur ? 'rgba(244,242,237,.97)' : 'rgba(244,242,237,.86)');
+      h.style.borderBottomColor = d ? 'rgba(246,244,239,.10)' : '#E4E1DA';
     }
-    return n;
+    var nl = document.getElementById('px-navlogo');
+    if (nl) nl.style.color = d ? '#F6F4EF' : '#17171A';
+    root.querySelectorAll('#px-nav a').forEach(function (a) { a.style.color = d ? '#E6E3DC' : '#17171A'; });
+    var b = document.getElementById('px-langbtn');
+    if (b) b.style.borderColor = d ? 'rgba(246,244,239,.28)' : '#D9D5CC';
+    var pill = document.getElementById('px-langpill');
+    if (pill) pill.style.background = d ? '#F6F4EF' : '#17171A';
+    root.querySelectorAll('[data-langlabel]').forEach(function (el) {
+      var on = el.dataset.langlabel === lang;
+      el.style.color = on ? (d ? '#0A0A0E' : '#F4F2ED') : (d ? '#A9A49B' : '#8E8B84');
+    });
   }
 
-  /* ====== Estado del armador ====== */
-
-  var NUM = { 1: "una", 2: "dos", 3: "tres", 4: "cuatro" };
-
-  // "order" son las tartas ya agregadas; "picked" es la que se está armando.
-  var state = { size: "individual", picked: ["fresa", "kiwi"], order: [] };
-
-  function sizeById(id) {
-    for (var i = 0; i < SIZES.length; i++) {
-      if (SIZES[i].id === id) return SIZES[i];
-    }
-    return SIZES[0];
-  }
-  function currentSize() { return sizeById(state.size); }
-  function maxOf() { return currentSize().max; }
-
-  function counts(list) {
-    var c = {};
-    (list || state.picked).forEach(function (f) { c[f] = (c[f] || 0) + 1; });
-    return c;
-  }
-
-  function detailOf(list) {
-    var c = counts(list);
-    return Object.keys(c).map(function (f) {
-      return FRUIT[f].label.toLowerCase() + (c[f] > 1 ? " x" + c[f] : "");
-    }).join(", ");
-  }
-
-  function nameOf(list, size) {
-    if (!list.length) return "Tú eliges la fruta";
-    var c = counts(list), uniq = Object.keys(c);
-    if (uniq.length === 1) {
-      return (list.length === size.max ? "Toda de " : "La de ") + FRUIT[uniq[0]].label.toLowerCase();
-    }
-    return NAMES[uniq.slice().sort().join("+")] || "Tu combinación";
-  }
-
-  function setSize(id) {
-    state.size = id;
-    var m = maxOf();
-    // Si el tamaño nuevo admite menos porciones, recorta las que sobran.
-    if (state.picked.length > m) state.picked = state.picked.slice(0, m);
-    renderBuilder();
-  }
-
-  function addFruit(id) {
-    if (state.picked.length < maxOf()) {
-      state.picked = state.picked.concat([id]);
-      renderBuilder();
+  function fireWave(dur) {
+    var sweep = document.getElementById('px-sweep');
+    ['px-wave-a', 'px-wave-b'].forEach(function (id, i) {
+      var w = document.getElementById(id);
+      if (!w) return;
+      w.style.animation = 'none';
+      void w.offsetWidth;
+      w.style.animation = 'pxWave ' + (dur + i * 140) + 'ms cubic-bezier(.36,0,.24,1) ' + (i * 60) + 'ms both';
+    });
+    if (sweep) {
+      sweep.style.visibility = 'visible';
+      clearTimeout(sweepTimer);
+      sweepTimer = setTimeout(function () { sweep.style.visibility = 'hidden'; }, dur + 300);
     }
   }
 
-  /* ====== Pedido de varias tartas ====== */
+  function setLang(next, animate) {
+    if (next === lang) return;
+    var prev = lang;
+    lang = next;
+    try { localStorage.setItem('netforge-lang', next); } catch (e) {}
+    document.documentElement.lang = next;
 
-  function addToOrder() {
-    if (!state.picked.length) return;
-    state.order = state.order.concat([{ size: state.size, picked: state.picked.slice() }]);
-    state.picked = [];   // queda lista para armar la siguiente
-    renderBuilder();
-  }
-
-  function removeFromOrder(i) {
-    var o = state.order.slice();
-    o.splice(i, 1);
-    state.order = o;
-    renderBuilder();
-  }
-
-  function lineOf(item) {
-    return "1 tarta " + sizeById(item.size).pedido + " con " + detailOf(item.picked);
-  }
-
-  // Todas las tartas del pedido, más la que se esté armando si ya tiene fruta.
-  function allItems() {
-    var items = state.order.slice();
-    if (state.picked.length) items.push({ size: state.size, picked: state.picked.slice() });
-    return items;
-  }
-
-  function orderMessage() {
-    var items = allItems();
-    if (!items.length) return "Hola, quiero pedir una tarta " + currentSize().pedido + " 🍓";
-    if (items.length === 1) return "Hola, quiero pedir " + lineOf(items[0]) + " 🍓";
-    return "Hola, quiero pedir:\n" + items.map(function (it, i) {
-      return (i + 1) + ") " + lineOf(it);
-    }).join("\n") + "\n🍓";
-  }
-
-  function removeFruit(id) {
-    var p = state.picked.slice();
-    var i = p.indexOf(id);
-    if (i !== -1) { p.splice(i, 1); state.picked = p; renderBuilder(); }
-  }
-
-  /* ====== Render: armador ====== */
-
-  var sizeRow    = document.getElementById("sizeRow");
-  var fruitRow   = document.getElementById("fruitRow");
-  var chipsRow   = document.getElementById("pickedChips");
-  var previewImg = document.getElementById("previewImg");
-
-  function renderBuilder() {
-    var size = currentSize();
-    var max = size.max;
-    var c = counts();
-    var uniq = Object.keys(c);
-    var full = state.picked.length >= max;
-
-    // 1 · Tamaño
-    sizeRow.textContent = "";
-    SIZES.forEach(function (s) {
-      var b = el("button", "pill pill--size" + (state.size === s.id ? " is-on" : ""), s.label);
-      b.type = "button";
-      b.setAttribute("aria-pressed", String(state.size === s.id));
-      b.addEventListener("click", function () { setSize(s.id); });
-      sizeRow.appendChild(b);
+    // El mensaje que se precarga en WhatsApp también cambia de idioma: si no,
+    // un cliente que navega en inglés nos escribiría en español sin querer.
+    root.querySelectorAll('[data-wa-en]').forEach(function (a) {
+      var u = a.getAttribute(next === 'en' ? 'data-wa-en' : 'data-wa-es');
+      if (u) a.setAttribute('href', u);
     });
 
-    // 2 · Fruta
-    fruitRow.textContent = "";
-    FRUIT_ORDER.forEach(function (id) {
-      var on = !!c[id];
-      var b = el("button", "pill pill--fruit" + (on ? " is-on" : "") + (full ? " is-full" : ""),
-                 FRUIT[id].label + (on ? "  ×" + c[id] : ""));
-      b.type = "button";
-      b.setAttribute("aria-pressed", String(on));
-      if (full) b.setAttribute("aria-disabled", "true");
-      b.addEventListener("click", function () { addFruit(id); });
-      fruitRow.appendChild(b);
+    var pill = document.getElementById('px-langpill');
+    if (pill) pill.style.transform = next === 'en' ? 'translateX(36px)' : 'none';
+    paintHeader();
+
+    var out = Array.prototype.slice.call(root.querySelectorAll('[data-lang="' + prev + '"]'));
+    var into = Array.prototype.slice.call(root.querySelectorAll('[data-lang="' + next + '"]'));
+
+    if (!animate || reduced) {
+      out.forEach(function (n) { n.style.animation = ''; n.style.display = 'none'; });
+      into.forEach(function (n) { n.style.animation = ''; n.style.display = ''; });
+      return;
+    }
+
+    // una banda de pixeles barre la página; cada cadena se reescribe al pasar
+    var DUR = 980;
+    fireWave(DUR);
+
+    var vw = window.innerWidth || 1;
+    var times = out.map(function (el) {
+      var r = el.getBoundingClientRect();
+      var x = (r.left + r.width * 0.35) / vw;
+      return Math.max(0, Math.min(1, (x + 0.42) / 1.84)) * DUR;
     });
 
-    document.getElementById("pickedCount").textContent = String(state.picked.length);
-    document.getElementById("maxCount").textContent = String(max);
-    document.getElementById("stepHelp").textContent =
-      "Toca una fruta para agregar porción. Puedes repetirla hasta llenar las " + NUM[max] + ".";
-
-    // 3 · Tu tarta
-    previewImg.src = size.img;
-    document.getElementById("buildName").textContent = nameOf(state.picked, size);
-
-    chipsRow.textContent = "";
-    uniq.forEach(function (f) {
-      chipsRow.appendChild(chip(f, FRUIT[f].label + (c[f] > 1 ? " ×" + c[f] : ""), function () { removeFruit(f); }));
-    });
-
-    document.getElementById("buildPrice").textContent = priceLabel(size.price);
-    document.getElementById("buildHint").textContent = size.note + (full
-      ? " Ya tienes las " + NUM[max] + " porciones: toca una etiqueta para quitarla."
-      : " Toca una fruta dos veces para que lleve doble porción.");
-
-    // Botón "Agregar otra": solo sirve si la tarta actual ya tiene fruta
-    var addBtn = document.getElementById("addBtn");
-    addBtn.disabled = !state.picked.length;
-
-    // Lista del pedido
-    var box = document.getElementById("orderBox");
-    var list = document.getElementById("orderList");
-    box.hidden = state.order.length === 0;
-    document.getElementById("orderCount").textContent =
-      String(state.order.length) + (state.order.length === 1 ? " tarta" : " tartas");
-    list.textContent = "";
-    state.order.forEach(function (item, i) {
-      var li = el("li", "order-item");
-      var s = sizeById(item.size);
-      // Si la combinación no tiene nombre propio, encabeza con el tamaño
-      // para que dos renglones nunca se llamen igual.
-      var nm = nameOf(item.picked, s);
-      if (nm === "Tu combinación") nm = s.label;
-      var txt = el("div", "txt");
-      txt.appendChild(el("b", null, nm));
-      txt.appendChild(el("span", null, (nm === s.label ? "" : s.label + " · ") + detailOf(item.picked)));
-      li.appendChild(txt);
-      var del = el("button", "order-del", "×");
-      del.type = "button";
-      del.setAttribute("aria-label", "Quitar esta tarta del pedido");
-      del.addEventListener("click", function () { removeFromOrder(i); });
-      li.appendChild(del);
-      list.appendChild(li);
-    });
-
-    // Botón de WhatsApp: manda todo el pedido junto
-    var total = allItems().length;
-    var waBtn = document.getElementById("buildWa");
-    waBtn.textContent = total > 1 ? "Pedir las " + total : "Pedir esta";
-    waBtn.href = wa(orderMessage());
-  }
-
-  /* ====== Render: menú, galería, preguntas ====== */
-
-  function renderMenu() {
-    var grid = document.getElementById("menuGrid");
-    TARTAS.forEach(function (t) {
-      var art = el("article", "tarta");
-
-      var frame = el("div", "frame");
-      var img = el("img");
-      img.src = t.img;
-      img.width = 1000; img.height = 1000; img.loading = "lazy"; img.decoding = "async";
-      img.style.objectPosition = t.pos;
-      img.alt = "Tarta " + t.name + " con " + t.fruits.map(function (f) {
-        return FRUIT[f].label.toLowerCase();
-      }).join(", ");
-      frame.appendChild(img);
-      art.appendChild(frame);
-
-      art.appendChild(el("h3", null, t.name));
-      if (t.note) art.appendChild(el("p", "note", t.note));
-
-      var chips = el("div", "chip-row");
-      t.fruits.forEach(function (f) { chips.appendChild(chip(f, FRUIT[f].label)); });
-      art.appendChild(chips);
-
-      var row = el("div", "price-row");
-      row.appendChild(el("span", "price", priceLabel(t.price)));
-      var a = el("a", "btn-ghost btn-ghost--cream", "Pedirla");
-      a.href = wa("Hola, quiero pedir " + (t.pedido || ("una tarta " + t.name)) + " 🍓");
-      a.target = "_blank"; a.rel = "noopener";
-      row.appendChild(a);
-      art.appendChild(row);
-
-      grid.appendChild(art);
+    swapTimers.forEach(clearTimeout);
+    swapTimers = [];
+    out.forEach(function (n, i) {
+      var d = Math.round(times[i]);
+      n.style.animation = 'pxTextOut 190ms ease ' + d + 'ms both';
+      swapTimers.push(setTimeout(function () {
+        n.style.animation = '';
+        n.style.display = 'none';
+        var m = into[i];
+        if (!m) return;
+        m.style.display = '';
+        m.style.animation = 'pxTextIn 320ms cubic-bezier(.2,.8,.2,1) both';
+      }, d + 190));
     });
   }
 
-  function renderGallery() {
-    var grid = document.getElementById("galleryGrid");
-    GALLERY.forEach(function (g) {
-      var frame = el("div", "frame");
-      var img = el("img");
-      img.src = g.img; img.alt = g.alt;
-      img.width = 1000; img.height = 1000; img.loading = "lazy"; img.decoding = "async";
-      frame.appendChild(img);
-      grid.appendChild(frame);
-    });
+  try {
+    if (localStorage.getItem('netforge-lang') === 'en') setLang('en', false);
+  } catch (e) {}
+
+  var langBtn = document.getElementById('px-langbtn');
+  if (langBtn) langBtn.addEventListener('click', function () { setLang(lang === 'es' ? 'en' : 'es', true); });
+
+  /* ---------- entrada: módulo Netforge Intro (perfil "site") -------- */
+  var intro = document.getElementById('px-intro');
+  var navLogo = document.getElementById('px-navlogo');
+  var ctrl = window.NetforgeIntro.create(intro, { profile: 'site', theme: 'dark', bar: true, autoplay: true });
+  var introLogo = ctrl.logoEl, introBg = ctrl.bgEl, introBar = ctrl.barEl;
+  var introTimer, flyTimer, landTimer;
+
+  function introDone() {
+    if (intro) intro.style.display = 'none';
+    // El orbe no arranca antes: estaría gastando cuadros detrás de una capa
+    // opaca, justo mientras corre la animación del logo y su vuelo al header.
+    if (orb) orb.start();
+    if (navLogo) navLogo.style.animation = 'pxFadeIn 260ms ease both';
+    var f = document.getElementById('px-float');
+    if (f) f.style.animation = 'pxFloatIn 600ms cubic-bezier(.2,.8,.2,1) both';
   }
 
-  function renderFaqs() {
-    var list = document.getElementById("faqList");
-    FAQS.forEach(function (f, i) {
-      var item = el("div", "faq-item");
+  // el logo de la intro vuela desde el centro hasta su lugar en el header
+  function fly() {
+    if (!introLogo || !navLogo) return introDone();
+    var a = introLogo.getBoundingClientRect();
+    var b = navLogo.getBoundingClientRect();
+    if (!a.width || !b.width) return introDone();
+    var k = b.width / a.width;
+    if (introBar) introBar.style.opacity = '0';
+    introLogo.style.transformOrigin = '0 0';
+    introLogo.style.willChange = 'transform';
+    introLogo.style.transition = 'transform 780ms cubic-bezier(.72,0,.24,1)';
+    introLogo.style.transform = 'translate(' + (b.left - a.left) + 'px,' + (b.top - a.top) + 'px) scale(' + k + ')';
+    if (introBg) introBg.style.opacity = '0';
+    landTimer = setTimeout(function () {
+      if (navLogo) navLogo.style.animation = 'pxFadeIn 260ms ease both';
+      introTimer = setTimeout(introDone, 220);
+    }, 700);
+  }
 
-      var btn = el("button", "faq-q");
-      btn.type = "button";
-      btn.setAttribute("aria-expanded", i === 0 ? "true" : "false");
-      btn.setAttribute("aria-controls", "faq-a-" + i);
-      btn.appendChild(document.createTextNode(f.q));
-      var icon = el("span", "faq-icon", "+");
-      icon.setAttribute("aria-hidden", "true");
-      btn.appendChild(icon);
+  if (reduced) { introTimer = setTimeout(introDone, 200); }
+  else { flyTimer = setTimeout(fly, 2050); }
 
-      var body = el("div", "faq-a" + (i === 0 ? " is-open" : ""));
-      body.id = "faq-a-" + i;
-      body.appendChild(el("p", null, f.a));
-
-      btn.addEventListener("click", function () {
-        var open = btn.getAttribute("aria-expanded") === "true";
-        list.querySelectorAll(".faq-q").forEach(function (b) { b.setAttribute("aria-expanded", "false"); });
-        list.querySelectorAll(".faq-a").forEach(function (b) { b.classList.remove("is-open"); });
-        if (!open) { btn.setAttribute("aria-expanded", "true"); body.classList.add("is-open"); }
+  /* ---------- reveals ---------------------------------------------- */
+  var nodes = Array.prototype.slice.call(root.querySelectorAll('[data-reveal]'));
+  function show(el, d) { el.style.animation = 'pxReveal 720ms cubic-bezier(.2,.8,.2,1) ' + d + 'ms both'; }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (ents) {
+      var i = 0;
+      ents.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        show(e.target, reduced ? 0 : i++ * 90);
+        io.unobserve(e.target);
       });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+    nodes.forEach(function (n) { io.observe(n); });
+  }
+  setTimeout(function () { nodes.forEach(function (n) { if (!n.style.animation) n.style.opacity = '1'; }); }, 3500);
 
-      item.appendChild(btn);
-      item.appendChild(body);
-      list.appendChild(item);
+  /* ---------- nav ---------------------------------------------------- */
+  var nav = document.getElementById('px-nav');
+  if (nav) {
+    var mq = window.matchMedia('(min-width: 760px)');
+    var onNav = function () { nav.style.display = mq.matches ? 'flex' : 'none'; };
+    onNav();
+    mq.addEventListener ? mq.addEventListener('change', onNav) : mq.addListener(onNav);
+  }
+
+  paintHeader();
+  var hero = document.getElementById('top');
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      ticking = false;
+      if (orb) orb.cacheRect();
+      var d = hero ? (window.scrollY < hero.offsetHeight - 72) : true;
+      if (d !== headerDark) { headerDark = d; paintHeader(); }
     });
   }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
-  /* ====== Arranque ====== */
+  /* ---------- scroll suave + barrido de pixeles --------------------- */
+  function smoothTo(el) {
+    var start = window.scrollY || window.pageYOffset;
+    var end = Math.max(0, el.getBoundingClientRect().top + start - 58);
+    var d = end - start;
+    if (reduced || Math.abs(d) < 4) { window.scrollTo(0, end); return; }
+    var dur = Math.max(560, Math.min(1150, Math.abs(d) * 0.42));
+    fireWave(Math.round(dur * 0.82));
+    var t0 = performance.now();
+    cancelAnimationFrame(navRaf);
+    var ease = function (p) { return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; };
+    var step = function (now) {
+      var p = Math.min(1, (now - t0) / dur);
+      window.scrollTo(0, start + d * ease(p));
+      if (p < 1) navRaf = requestAnimationFrame(step);
+      else {
+        var head = el.querySelector('h2');
+        if (head) { head.style.animation = 'none'; void head.offsetWidth; head.style.animation = 'pxTextIn 520ms cubic-bezier(.2,.8,.2,1) both'; }
+      }
+    };
+    navRaf = requestAnimationFrame(step);
+  }
 
-  // Los datos de arriba son el respaldo. Si existe datos.json (el archivo que
-  // publica el panel de administración), esos ganan.
-  function aplicarDatos(d) {
-    if (!d || typeof d !== "object") return;
-    if (d.contacto) {
-      if (d.contacto.whatsapp)  WHATSAPP  = String(d.contacto.whatsapp);
-      if (d.contacto.instagram) INSTAGRAM = d.contacto.instagram;
-      var wf = document.getElementById("waFooter"), ig = document.getElementById("igFooter");
-      if (d.contacto.whatsappVisible) wf.textContent = "WhatsApp " + d.contacto.whatsappVisible;
-      if (d.contacto.instagram) ig.href = d.contacto.instagram;
-      if (d.contacto.instagramVisible) ig.textContent = "Instagram " + d.contacto.instagramVisible;
+  root.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a || !root.contains(a)) return;
+    var href = a.getAttribute('href');
+    if (!href || href.length < 2) return;
+    var el = null;
+    try { el = root.querySelector(href); } catch (err) { return; }
+    if (!el) return;
+    e.preventDefault();
+    smoothTo(el);
+  });
+
+  /* ---------- orbe del hero ----------------------------------------- */
+  var TAU = 6.2831853;
+  orb = (function initOrb() {
+    var cv = document.getElementById('px-orb');
+    if (!cv || !hero) return null;
+    var ctx = cv.getContext('2d');
+    if (!ctx) return null;
+
+    var w = 0, h = 0, dpr = 1;
+
+    function resize() {
+      var r = cv.getBoundingClientRect();
+      w = Math.max(1, r.width); h = Math.max(1, r.height);
+      // Es un resplandor difuso, no necesita densidad de retina. Bajar el dpr
+      // es lo que más pixeles ahorra por cuadro: a 1.5 se pintaban 2.25 veces
+      // más pixeles que a 1, y no se distingue.
+      dpr = Math.min(window.devicePixelRatio || 1, r.width < 900 ? 1 : 1.25);
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
-    if (d.frutas && Object.keys(d.frutas).length) FRUIT = d.frutas;
-    if (d.ordenFrutas && d.ordenFrutas.length)    FRUIT_ORDER = d.ordenFrutas.filter(function (f) { return FRUIT[f]; });
-    if (d.tamanos && d.tamanos.length)            SIZES = d.tamanos;
-    if (d.tartas && d.tartas.length)              TARTAS = d.tartas;
-    if (d.galeria && d.galeria.length)            GALLERY = d.galeria;
-    if (d.faqs && d.faqs.length)                  FAQS = d.faqs;
+    resize();
+    window.addEventListener('resize', resize);
 
-    // Deja el armador en un estado válido con los datos nuevos
-    var ids = SIZES.map(function (s) { return s.id; });
-    if (ids.indexOf(state.size) === -1) state.size = SIZES[0].id;
-    state.picked = state.picked.filter(function (f) { return FRUIT[f]; }).slice(0, maxOf());
-  }
+    var SEG = 56;
+    var count = w < 720 ? 12 : 18;
+    var active = count;
+    var fil = [];
+    for (var i = 0; i < count; i++) {
+      var cool = i % 2 === 0;
+      var f = {
+        col: cool ? '127,119,221' : '29,158,117',
+        rad: 0.74 + Math.random() * 0.44,
+        ph: Math.random() * TAU,
+        sp: (0.16 + Math.random() * 0.42) * (cool ? 1 : -1),
+        a1: 0.05 + Math.random() * 0.11, f1: 2 + ((Math.random() * 4) | 0),
+        a2: 0.02 + Math.random() * 0.06, f2: 5 + ((Math.random() * 7) | 0),
+        lw: 0.6 + Math.random() * 1.9,
+        al: 0.16 + Math.random() * 0.46,
+        arc: 0.55 + Math.random() * 0.45,
+        off: Math.random() * TAU
+      };
+      // El ángulo de cada punto no cambia con el tiempo, sólo su radio. Se
+      // precalcula una vez y el bucle por cuadro se ahorra un coseno y un
+      // seno en cada uno de los ~1000 puntos.
+      f.cs = new Float32Array(SEG + 1); f.sn = new Float32Array(SEG + 1);
+      f.q1 = new Float32Array(SEG + 1); f.q2 = new Float32Array(SEG + 1);
+      for (var s = 0; s <= SEG; s++) {
+        var a = f.off + (s / SEG) * TAU * f.arc;
+        f.cs[s] = Math.cos(a); f.sn[s] = Math.sin(a);
+        f.q1[s] = a * f.f1; f.q2[s] = a * f.f2;
+      }
+      fil.push(f);
+    }
 
-  function arrancar() {
-    var general = wa("Hola, quiero pedir una tarta 🍓");
-    document.getElementById("waFloat").href = general;
-    document.getElementById("waFooter").href = general;
-    document.getElementById("addBtn").addEventListener("click", addToOrder);
+    var mx = 0, my = 0, tmx = 0, tmy = 0, en = 0, ten = 0;
+    var hr = { top: 0, bottom: 0, left: 0, width: 1, height: 1 };
+    function cacheRect() {
+      var r = hero.getBoundingClientRect();
+      hr.top = r.top; hr.bottom = r.bottom; hr.left = r.left;
+      hr.width = Math.max(1, r.width); hr.height = Math.max(1, r.height);
+    }
+    cacheRect();
+    window.addEventListener('resize', cacheRect);
 
-    renderBuilder();
-    renderMenu();
-    renderGallery();
-    renderFaqs();
-  }
+    window.addEventListener('mousemove', function (e) {
+      // Sin getBoundingClientRect aquí dentro: forzaba un reflow del documento
+      // en cada movimiento del ratón. El rect se refresca al hacer scroll.
+      if (e.clientY < hr.top || e.clientY > hr.bottom) { ten = 0; return; }
+      tmx = ((e.clientX - hr.left) / hr.width - 0.5) * 2;
+      tmy = ((e.clientY - hr.top) / hr.height - 0.5) * 2;
+      ten = 1;
+    }, { passive: true });
 
-  // De dónde salen los datos, en orden: base de datos → datos.json → lo de arriba.
-  function desdeArchivo() {
-    return fetch("datos.json", { cache: "no-store" })
-      .then(function (r) { return r.ok ? r.json() : null; });
-  }
-  function desdeBase() {
-    var c = window.MADRESOTA_CONFIG || {};
-    if (!c.supabaseUrl || !c.supabaseKey) return Promise.reject();
-    var u = c.supabaseUrl.replace(/\/+$/, "") + "/rest/v1/contenido?id=eq.1&select=datos";
-    return fetch(u, { headers: { apikey: c.supabaseKey, Authorization: "Bearer " + c.supabaseKey } })
-      .then(function (r) { if (!r.ok) throw new Error("sin base"); return r.json(); })
-      .then(function (a) { if (!a || !a[0] || !a[0].datos) throw new Error("vacia"); return a[0].datos; });
-  }
+    function draw(time) {
+      var t = time / 1000;
+      mx += (tmx - mx) * 0.06; my += (tmy - my) * 0.06;
+      en += (ten - en) * 0.05; ten *= 0.985;
+      ctx.clearRect(0, 0, w, h);
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.lineCap = 'round';
 
-  if (window.fetch) {
-    desdeBase()
-      .catch(desdeArchivo)
-      .then(function (d) { aplicarDatos(d); })
-      .catch(function () { /* se queda el respaldo de arriba */ })
-      .then(arrancar);
-  } else {
-    arrancar();
+      var wide = w > 900;
+      var cx = w * (wide ? 0.73 : 0.5) + mx * 34;
+      var cy = h * (wide ? 0.5 : 0.36) + my * 26;
+      var R = Math.min(w, h) * (wide ? 0.33 : 0.30) * (1 + en * 0.04);
+
+      var core = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 1.25);
+      core.addColorStop(0, 'rgba(127,119,221,' + (0.16 + en * 0.10) + ')');
+      core.addColorStop(0.55, 'rgba(29,158,117,' + (0.06 + en * 0.05) + ')');
+      core.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = core;
+      ctx.beginPath(); ctx.arc(cx, cy, R * 1.25, 0, TAU); ctx.fill();
+
+      var amp = 1 + en * 0.9;
+      var kx = 1 + mx * 0.05, ky = 1 + my * 0.05;
+
+      for (var i = 0; i < active; i++) {
+        var f = fil[i];
+        var p1 = t * f.sp * 2.2 + f.ph, p2 = -t * f.sp * 3.4 + f.ph;
+        var rb = R * f.rad, e1 = f.a1 * amp, e2 = f.a2 * amp;
+        ctx.beginPath();
+        for (var s = 0; s <= SEG; s++) {
+          var rr = rb * (1 + e1 * Math.sin(f.q1[s] + p1) + e2 * Math.sin(f.q2[s] + p2));
+          if (s === 0) ctx.moveTo(cx + f.cs[s] * rr * kx, cy + f.sn[s] * rr * ky);
+          else ctx.lineTo(cx + f.cs[s] * rr * kx, cy + f.sn[s] * rr * ky);
+        }
+        var flick = 0.78 + 0.22 * Math.sin(t * (2.4 + i * 0.37) + f.ph);
+        var al = f.al * flick * (0.85 + en * 0.5);
+        var lw = f.lw * (1 + en * 0.25);
+        // Antes el resplandor salía de shadowBlur, que aplica un desenfoque
+        // gaussiano a cada trazo, en cada cuadro. Tres trazos concéntricos
+        // (halo ancho translúcido, medio, núcleo) dan el mismo aspecto y
+        // cuestan una fracción, porque son rasterizado plano.
+        ctx.strokeStyle = 'rgba(' + f.col + ',' + (al * 0.14) + ')';
+        ctx.lineWidth = lw * 7;
+        ctx.stroke();
+        ctx.strokeStyle = 'rgba(' + f.col + ',' + (al * 0.26) + ')';
+        ctx.lineWidth = lw * 3;
+        ctx.stroke();
+        ctx.strokeStyle = 'rgba(' + f.col + ',' + al + ')';
+        ctx.lineWidth = lw;
+        ctx.stroke();
+      }
+      ctx.globalCompositeOperation = 'source-over';
+    }
+
+    if (reduced) { draw(2400); return { start: function () {}, cacheRect: cacheRect }; }
+
+    var allowed = false, running = false, visible = true, inView = true, raf = null;
+    var minFrame = 0, last = 0, probe = 0, sum = 0, downgraded = false;
+
+    function loop(ts) {
+      if (!running) return;
+      raf = requestAnimationFrame(loop);
+      if (minFrame && ts - last < minFrame) return;
+      if (last) {
+        sum += ts - last; probe++;
+        if (probe === 90) {
+          // Si el equipo no está dando los 60, baja densidad y se limita a 30.
+          // Es un fondo ambiental: se nota mucho menos que el tirón.
+          if (!downgraded && sum / probe > 23) {
+            downgraded = true;
+            active = Math.max(6, Math.round(count * 0.55));
+            minFrame = 32;
+          }
+          probe = 0; sum = 0;
+        }
+      }
+      last = ts;
+      draw(ts);
+    }
+
+    function play() {
+      if (!allowed || running || !visible || !inView) return;
+      running = true; last = 0;
+      raf = requestAnimationFrame(loop);
+    }
+    function stop() { running = false; cancelAnimationFrame(raf); }
+
+    document.addEventListener('visibilitychange', function () {
+      visible = !document.hidden;
+      if (visible) play(); else stop();
+    });
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) {
+        inView = e[0].isIntersecting;
+        if (inView) play(); else stop();
+      }, { threshold: 0 }).observe(hero);
+    }
+
+    draw(0); // un cuadro estático, para que el hero no aparezca vacío
+    return {
+      start: function () { allowed = true; play(); },
+      cacheRect: cacheRect
+    };
+  })();
+
+  /* ---------- parallax de los pixeles del hero ---------------------- */
+  var field = document.getElementById('px-field');
+  if (field && !reduced && window.matchMedia('(pointer:fine)').matches) {
+    var fx = 0, fy = 0, fPending = false;
+    window.addEventListener('mousemove', function (e) {
+      fx = (e.clientX / window.innerWidth - 0.5) * 26;
+      fy = (e.clientY / window.innerHeight - 0.5) * 18;
+      if (fPending) return;          // un solo escrito de estilo por cuadro
+      fPending = true;
+      requestAnimationFrame(function () {
+        fPending = false;
+        field.style.transform = 'translate(' + fx + 'px, ' + fy + 'px)';
+      });
+    }, { passive: true });
   }
 })();
 </script>

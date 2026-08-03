@@ -1,0 +1,134 @@
+/* ------------------------------------------------------------------
+   Netforge — hoja de estilo de las páginas legales.
+   Mismo sistema visual del sitio, pero en modo documento: columna de
+   lectura angosta, jerarquía tipográfica clara y cero animación.
+------------------------------------------------------------------ */
+
+:root {
+  --ink: #17171A;
+  --body: #3D3B37;
+  --mute: #8E8B84;
+  --line: #E4E1DA;
+  --a: #7F77DD;
+  --b: #1D9E75;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(760px 520px at 88% -6%, rgba(127,119,221,.13), rgba(127,119,221,0) 60%),
+    radial-gradient(680px 480px at 4% 30%, rgba(29,158,117,.09), rgba(29,158,117,0) 58%),
+    radial-gradient(#E1DDD2 1.7px, rgba(0,0,0,0) 1.8px) 0 0/34px 34px,
+    #F1EEE7;
+  color: var(--body);
+  font-family: 'Manrope', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--a); text-decoration: none; }
+a:hover { color: var(--b); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--a); outline-offset: 3px; border-radius: 6px; }
+
+/* ---------- barra superior ---------- */
+.lg-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 16px clamp(20px,6vw,72px);
+  border-bottom: 1px solid var(--line);
+  background: rgba(244,242,237,.86);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  position: sticky; top: 0; z-index: 10;
+}
+.lg-logo { display: flex; align-items: center; gap: 9px; color: var(--ink); }
+.lg-marks { position: relative; width: 22px; height: 22px; flex: none; }
+.lg-marks i { position: absolute; border-radius: 1px; }
+.lg-logo span { font-size: 21px; font-weight: 700; letter-spacing: -.03em; }
+
+.lg-lang {
+  position: relative; display: flex; align-items: center;
+  appearance: none; background: transparent; border: 1px solid #D9D5CC;
+  border-radius: 999px; padding: 4px; cursor: pointer;
+  font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .14em;
+}
+.lg-pill {
+  position: absolute; left: 4px; top: 4px; width: 36px; height: 24px;
+  border-radius: 999px; background: var(--ink);
+  transition: transform 480ms cubic-bezier(.65,0,.35,1);
+}
+.lg-lang b {
+  position: relative; width: 36px; line-height: 24px; text-align: center;
+  font-weight: 400; transition: color 320ms ease;
+}
+.lg-lang b[data-on="1"] { color: #F4F2ED; }
+.lg-lang b[data-on="0"] { color: var(--mute); }
+
+/* ---------- documento ---------- */
+.lg-wrap { max-width: 760px; margin: 0 auto; padding: clamp(44px,8vw,88px) clamp(20px,6vw,40px) clamp(70px,10vw,110px); }
+
+.lg-eyebrow {
+  margin: 0 0 clamp(14px,2.5vw,20px);
+  font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .2em; color: var(--mute);
+}
+h1 {
+  margin: 0 0 14px;
+  font-size: clamp(32px,6.5vw,54px); line-height: 1.04; letter-spacing: -.035em;
+  font-weight: 800; color: var(--ink); text-wrap: balance;
+}
+.lg-date {
+  margin: 0 0 clamp(30px,5vw,46px);
+  font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; letter-spacing: .12em; color: var(--mute);
+}
+.lg-lead {
+  margin: 0 0 clamp(34px,5vw,50px); padding-bottom: clamp(28px,4vw,40px);
+  border-bottom: 1px solid var(--line);
+  font-size: clamp(17px,2.2vw,19px); line-height: 1.6; color: var(--ink); text-wrap: pretty;
+}
+
+section { margin-bottom: clamp(30px,4.5vw,44px); }
+h2 {
+  display: flex; align-items: baseline; gap: 12px;
+  margin: 0 0 12px;
+  font-size: clamp(19px,2.6vw,22px); letter-spacing: -.02em; font-weight: 700; color: var(--ink);
+}
+h2 em {
+  flex: none; font-style: normal;
+  font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .16em; color: var(--a);
+}
+p { margin: 0 0 12px; font-size: 16px; line-height: 1.65; text-wrap: pretty; }
+p:last-child { margin-bottom: 0; }
+strong { color: var(--ink); font-weight: 600; }
+
+ul { margin: 0 0 12px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+li { display: flex; gap: 11px; font-size: 16px; line-height: 1.6; }
+li::before {
+  content: ""; flex: none; width: 7px; height: 7px; margin-top: 9px;
+  border-radius: 1px; background: var(--b);
+}
+
+.lg-note {
+  margin-top: 14px; padding: 16px 18px;
+  border: 1px dashed #D9D5CC; border-radius: 12px;
+  font-size: 14.5px; line-height: 1.6; color: var(--mute);
+}
+.lg-note strong { color: var(--body); }
+
+/* ---------- pie ---------- */
+.lg-foot {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+  max-width: 760px; margin: 0 auto; padding: 24px clamp(20px,6vw,40px) 40px;
+  border-top: 1px solid var(--line);
+  font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .14em; color: var(--mute);
+}
+.lg-foot nav { display: flex; flex-wrap: wrap; gap: 18px; }
+.lg-foot a { color: var(--mute); }
+.lg-foot a:hover { color: var(--a); }
+
+[data-lang="en"] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition-duration: 1ms !important; }
+}
